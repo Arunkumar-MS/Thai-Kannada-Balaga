@@ -202,6 +202,7 @@
     $(".contact-cards").appendChild(li);
   });
   $(".fb-link").href = site.facebook;
+  $(".ig-link").href = site.instagram;
   $(".group-link").href = site.googleGroup;
 
   // Map and directions to the venue

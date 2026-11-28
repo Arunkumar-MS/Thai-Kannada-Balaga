@@ -333,7 +333,7 @@ h3 { font-size: 1.5rem; font-weight: 600; }
 }
 .pill:hover { opacity: .85; }
 .pill-wa { background: transparent; color: var(--maroon); border: 1px solid var(--maroon); }
-.social { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.social { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
 .social-link {
   display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: var(--radius);
   background: var(--maroon-deep); color: var(--cream); text-decoration: none; transition: transform .2s;

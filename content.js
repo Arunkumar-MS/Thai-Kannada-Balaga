@@ -3,6 +3,7 @@ window.SITE = {
   name: "Thai Kannada Balaga",
   nameKannada: "ಥಾಯ್ ಕನ್ನಡ ಬಳಗ",
   facebook: "https://www.facebook.com/thaikannadabalaga/",
+  instagram: "https://www.instagram.com/thaikannadabalagaofficial/",
 
   hero: {
     eyebrow: "Namaskara · ನಮಸ್ಕಾರ",
