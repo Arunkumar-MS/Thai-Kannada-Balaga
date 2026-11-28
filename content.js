@@ -223,6 +223,8 @@ window.SITE = {
         "Durga Chandramouli Family", "Balasubramanian Family", "Mr. Mohan Das & Mrs. Sashi", "Ramya Suresh Family",
         "Ganesh Mutyala Family", "Deepak Shetty Family", "Tushar Rajyaguru Family", "Prakash SSV Family",
         "Rajesh Dewan Family", "Durairaj Ramasamy Family", "Suchitra Family", "Suman Karkera Family",
+        "Dr. Ajit G. Menon Family", "Parul Mathur Family", "Devendra Pratap Family", "Bhavesh Mansinghani Family",
+        "Anusha Family", "Nikunj Family",
       ],
     },
     { seva: "Ghee Seva", names: ["Yashodhara Poojari Family, Vrindavan"] },
