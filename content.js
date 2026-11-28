@@ -188,7 +188,7 @@ window.SITE = {
   contacts: [
     { name: "Priyadarshini", role: "Secretary", phone: "087 716 7976", tel: "+66877167976" },
     { name: "Kiran Prabhu", role: "Culture Committee", phone: "065 924 6670", tel: "+66659246670" },
-    { name: "Chandana Gangaraju", role: "Culture Committee", phone: "080 645 3491", tel: "+66806453491" },
+    { name: "Chandana Gangaraju", role: "Culture Committee", phone: "080 645 3491", tel: "+66806453491", whatsapp: "+919886678122" },
   ],
 
   committee: {

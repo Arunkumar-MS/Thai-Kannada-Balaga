@@ -194,7 +194,7 @@
     const call = el("a", "pill", "Call");
     call.href = `tel:${c.tel}`;
     const wa = el("a", "pill pill-wa", "WhatsApp");
-    wa.href = `https://wa.me/${c.tel.replace(/\D/g, "")}`;
+    wa.href = `https://wa.me/${(c.whatsapp || c.tel).replace(/\D/g, "")}`;
     wa.target = "_blank";
     wa.rel = "noopener";
     actions.append(call, wa);
