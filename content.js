@@ -209,12 +209,12 @@ window.SITE = {
     { seva: "Title Sponsors", names: ["Dasaprakash", "Vrindavan"], featured: true },
     {
       seva: "Bhagavati Seva Prasada",
-      names: ["Krishnan Family", "Kiran & Guru Family", "Mr. Shamanth & Mrs. Priyadarshini", "Nitin Family"],
+      names: ["Krishnan Family", "Mr. Guru & Mrs. Kiran", "Mr. Shamanth & Mrs. Priyadarshini", "Nitin Family"],
     },
     {
       seva: "Annadanam Seva",
       names: [
-        "Michael Family", "Dilip Family", "Jayachandran Family", "Nitin Family", "Kiran Family",
+        "Michael Family", "Mr. & Mrs. Dilip", "Jayachandran Family", "Nitin Family", "Kiran Family",
         "Shivaprasad Family", "Rashmi Ambarkhana Family", "Vinay Rai Family", "Dinesh Reddy Mullangi Family",
         "Janaki Balaji Family", "Mr. Ajay & Mrs. Vani Sharma", "Rajeev Mehta Family", "Ramesh M Family",
         "B.V.L. Narasimha Rao Family", "Pushpa Iyer Family", "Raveendra Amin Family", "Pratheep Kamath Family",
