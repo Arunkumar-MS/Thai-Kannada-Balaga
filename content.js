@@ -120,12 +120,27 @@ window.SITE = {
       join: "Take part with prayers and sankalpa for your family, children, education, career and new endeavours.",
     },
     {
+      name: "Mrityunjaya Homa Seva",
+      amount: "THB 3,001",
+      time: "8:00 – 9:30 AM",
+      about:
+        "A traditional Vedic fire offering to Lord Shiva in His Mrityunjaya form, the one who conquers death and grants strength and protection.",
+      join: "Offer sankalpa and prayers for yourself, your family and elders, for good health, strength and peace.",
+    },
+    {
       name: "Ayyappa Swamy Abhisheka Seva",
       amount: "THB 2,001",
       time: "10:30 AM – 12:30 PM",
       about:
         "The deity is ceremonially bathed with devotional offerings, performed with reverence and gratitude to Lord Dharma Sastha.",
       join: "Join the abhisheka and bhajans, and seek blessings for discipline, courage, harmony and well-being.",
+    },
+    {
+      name: "Neelanjanam Seva",
+      time: "10:30 AM – 12:30 PM",
+      about:
+        "The traditional offering of a sesame-oil lamp to Lord Ayyappa, performed together with the Abhisheka.",
+      join: "Light the lamp with your prayers, seeking Sri Ayyappa Swamy's protection from obstacles and hardship.",
     },
     {
       name: "Durga Deepa Seva (Bhagavati Seva)",
@@ -136,6 +151,24 @@ window.SITE = {
       join: "Offer sankalpa and prayers for yourself, your family and your elders, for health, strength and peace.",
       highlight: true,
     },
+  ],
+
+  // Sponsorship sevas from the event (contribution on request).
+  sponsorSevas: [
+    { name: "Ganapathy Homa Prasada Seva", time: "Morning" },
+    { name: "Mrityunjaya Homa Prasada Seva", time: "Morning" },
+    { name: "Breakfast Seva", time: "9:30 AM" },
+    { name: "Ayyappa Swamy Prasada Seva", time: "Midday" },
+    { name: "Lunch Seva (Temple Bhog)", time: "1:00 PM" },
+    { name: "Bhagavati Seva Prasada", time: "Evening" },
+    { name: "Annadanam Seva", time: "8:00 PM onwards" },
+    { name: "Flower Seva", time: "All day" },
+    { name: "Ghee Seva", time: "All day" },
+    { name: "Jaggery Seva", time: "All day" },
+    { name: "Honey Seva", time: "All day" },
+    { name: "Ayyappa Vigraham Seva", time: "All day" },
+    { name: "Priest Vastram Seva", time: "All day" },
+    { name: "Videography Seva", time: "All day" },
   ],
 
   contribute: {
@@ -153,7 +186,22 @@ window.SITE = {
   contacts: [
     { name: "Priyadarshini", phone: "087 716 7976", tel: "+66877167976" },
     { name: "Kiran", phone: "065 924 6670", tel: "+66659246670" },
+    { name: "Chandana Gangaraju", phone: "080 645 3491", tel: "+66806453491" },
   ],
+
+  committee: {
+    title: "Our committee",
+    text: "The current Thai Kannada Balaga committee, elected by our members.",
+    officers: [
+      { role: "President", name: "Muthu" },
+      { role: "Secretary", name: "Priyadarshini Shamanth" },
+      { role: "Treasurer", name: "Sandeep Shanbhag" },
+    ],
+    culture: {
+      title: "Culture Committee",
+      members: ["Chandana Gangaraju", "Kiran Prabhu", "Michael", "Margaret"],
+    },
+  },
 
   sponsors: [
     { seva: "Title Sponsors", names: ["Dasprakash", "Vrindavan"], featured: true },

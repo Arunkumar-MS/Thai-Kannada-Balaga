@@ -68,7 +68,7 @@
     const card = el("article", "seva-card" + (s.highlight ? " is-highlight" : ""));
     card.appendChild(el("h3", "", s.name));
     const meta = el("div", "seva-meta");
-    meta.appendChild(el("span", "seva-amount", s.amount));
+    meta.appendChild(el("span", "seva-amount", s.amount || "Contribution on request"));
     meta.appendChild(el("span", "seva-time", s.time));
     card.appendChild(meta);
     card.appendChild(el("p", "", s.about));
@@ -77,6 +77,30 @@
     btn.href = "#contribute";
     card.appendChild(btn);
     $(".seva-grid").appendChild(card);
+  });
+
+  site.sponsorSevas.forEach((s) => {
+    const li = el("li");
+    li.appendChild(el("strong", "", s.name));
+    li.appendChild(el("span", "", s.time));
+    $(".sponsor-seva-list").appendChild(li);
+  });
+
+  // Committee
+  const initials = (name) =>
+    name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  site.committee.officers.forEach((o) => {
+    const card = el("article", "officer");
+    card.appendChild(el("span", "monogram", initials(o.name)));
+    card.appendChild(el("p", "role", o.role));
+    card.appendChild(el("h3", "", o.name));
+    $(".officers").appendChild(card);
+  });
+  site.committee.culture.members.forEach((m) => {
+    const li = el("li");
+    li.appendChild(el("span", "monogram small", initials(m)));
+    li.appendChild(el("span", "", m));
+    $(".culture-list").appendChild(li);
   });
 
   // Contribute
@@ -101,7 +125,7 @@
   };
   const inline = $(".contact-inline");
   site.contacts.forEach((c, i) => {
-    if (i) inline.append(" or ");
+    if (i) inline.append(i === site.contacts.length - 1 ? " or " : ", ");
     inline.appendChild(phoneLink(c));
   });
 
