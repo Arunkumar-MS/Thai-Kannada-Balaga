@@ -72,6 +72,7 @@
     meta.appendChild(el("span", "seva-time", s.time));
     card.appendChild(meta);
     card.appendChild(el("p", "", s.about));
+    if (s.significance) card.appendChild(el("p", "", s.significance));
     card.appendChild(el("p", "", s.join));
     const btn = el("a", "btn btn-gold", "How to contribute");
     btn.href = "#contribute";
@@ -108,6 +109,24 @@
   if (site.contribute.registerUrl) {
     reg.href = site.contribute.registerUrl;
     reg.hidden = false;
+  }
+  const qrs = [
+    [site.contribute.payQr, "Pay by QR", "Scan with your banking app"],
+    [site.contribute.registerQr, "Register", "Scan to complete the registration form"],
+  ].filter(([src]) => src);
+  if (qrs.length) {
+    const row = $(".qr-row");
+    qrs.forEach(([src, title, hint]) => {
+      const fig = el("figure", "qr");
+      fig.appendChild(el("figcaption", "", title));
+      const img = el("img");
+      img.src = src;
+      img.alt = `${title} QR code`;
+      fig.appendChild(img);
+      fig.appendChild(el("p", "", hint));
+      row.appendChild(fig);
+    });
+    row.hidden = false;
   }
   document.querySelectorAll("[data-copy]").forEach((btn) =>
     btn.addEventListener("click", async () => {
@@ -164,16 +183,33 @@
 
   // Contact
   site.contacts.forEach((c) => {
-    const li = el("li");
-    const a = el("a");
-    a.href = `tel:${c.tel}`;
-    a.appendChild(el("strong", "", c.name));
-    a.appendChild(el("span", "", c.phone));
-    li.appendChild(a);
+    const li = el("li", "contact-card");
+    li.appendChild(el("span", "monogram small", initials(c.name)));
+    const info = el("div", "contact-info");
+    info.appendChild(el("strong", "", c.name));
+    info.appendChild(el("span", "contact-role", c.role));
+    info.appendChild(el("span", "contact-phone", c.phone));
+    li.appendChild(info);
+    const actions = el("div", "contact-actions");
+    const call = el("a", "pill", "Call");
+    call.href = `tel:${c.tel}`;
+    const wa = el("a", "pill pill-wa", "WhatsApp");
+    wa.href = `https://wa.me/${c.tel.replace(/\D/g, "")}`;
+    wa.target = "_blank";
+    wa.rel = "noopener";
+    actions.append(call, wa);
+    li.appendChild(actions);
     $(".contact-cards").appendChild(li);
   });
   $(".fb-link").href = site.facebook;
   $(".group-link").href = site.googleGroup;
+
+  // Map and directions to the venue
+  const q = encodeURIComponent(site.event.mapQuery);
+  $(".map-frame").src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+  document.querySelectorAll(".directions-link").forEach(
+    (a) => (a.href = `https://www.google.com/maps/dir/?api=1&destination=${q}`)
+  );
 
   // Hero background loop (muted). Skipped for reduced motion.
   const heroVideo = $(".hero-video");

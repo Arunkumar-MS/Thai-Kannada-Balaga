@@ -28,7 +28,6 @@ window.SITE = {
       { icon: "✿", name: "Ugadi", text: "The Kannada new year, with music and dance." },
       { icon: "✦", name: "Deepavali", text: "The festival of lights, where it all began." },
       { icon: "❖", name: "Kannada Rajyotsava", text: "Celebrating Karnataka and our language." },
-      { icon: "☀", name: "Makara Sankranti", text: "The harvest festival, with ellu-bella." },
     ],
   },
 
@@ -59,11 +58,6 @@ window.SITE = {
       name: "Kannada Rajyotsava & Deepavali",
       text: "Our yearly celebrations of Karnataka and the festival of lights, often with artists invited from Karnataka.",
     },
-    {
-      when: "Annual",
-      name: "Makara Sankranti",
-      text: "The harvest festival, celebrated together as one community.",
-    },
   ],
 
   event: {
@@ -71,11 +65,13 @@ window.SITE = {
     title: "Ayyappa Swamy & Bhagavati Seva",
     date: "Sunday, 29 November 2026",
     venue: "Vishnu Mandir, Bangkok",
+    address: "Vishnu Mandir (Wat Vishnu), Charoen Rat Road, Sathon, Bangkok 10120",
+    mapQuery: "Wat Vishnu Mandir, Charoen Rat Road, Sathon, Bangkok",
     // Used for the countdown and to move the event into "Past events" afterwards.
     iso: "2026-11-29T05:30:00+07:00",
     presentedBy: "Thai Kannada Balaga in association with Telugu Association Thailand",
     text: [
-      "For the very first time, Thai Kannada Balaga, together with Telugu Association Thailand, brings a full day of homa, abhisheka, bhajans and the Durga Deepa Seva (Bhagavati Seva) to Bangkok.",
+      "For the very first time, Thai Kannada Balaga, together with Telugu Association Thailand, brings a full day of Ganapathy Homa, Mrityunjaya Homa (Havan), Ayyappa Abhisheka, bhajans and the Durga Deepa Seva (Bhagavati Seva) to Bangkok.",
       "We pray to Bhagavathi Amma and Lord Ayyappa to shower their divine grace, health and prosperity upon all the people of Bangkok and across Thailand.",
     ],
     note: "For the evening pooja, please arrive by 4:00 to 4:30 PM for a smooth start.",
@@ -83,7 +79,7 @@ window.SITE = {
 
   schedule: [
     { time: "5:30 – 6:30 AM", item: "Ganapathy Homa" },
-    { time: "8:00 – 9:30 AM", item: "Mrityunjaya Homa" },
+    { time: "8:00 – 9:30 AM", item: "Mrityunjaya Homa (Havan)" },
     { time: "9:30 AM", item: "Breakfast" },
     { time: "10:30 AM – 12:30 PM", item: "Ayyappa Abhisheka & Neelanjanam Seva" },
     { time: "12:45 – 1:00 PM", item: "Aarti" },
@@ -120,11 +116,13 @@ window.SITE = {
       join: "Take part with prayers and sankalpa for your family, children, education, career and new endeavours.",
     },
     {
-      name: "Mrityunjaya Homa Seva",
+      name: "Mrityunjaya Homa (Havan) Seva",
       amount: "THB 3,001",
       time: "8:00 – 9:30 AM",
       about:
-        "A traditional Vedic fire offering to Lord Shiva in His Mrityunjaya form, the one who conquers death and grants strength and protection.",
+        "The Maha Mrityunjaya Homa is a traditional Vedic fire offering to Lord Shiva in His Mrityunjaya form, the one who conquers death and grants strength and protection.",
+      significance:
+        "The sacred mantra and offerings are prayers for health, healing, courage, peace of mind and well-being, seeking Lord Shiva's grace through life's challenges and for the welfare of loved ones.",
       join: "Offer sankalpa and prayers for yourself, your family and elders, for good health, strength and peace.",
     },
     {
@@ -156,7 +154,7 @@ window.SITE = {
   // Sponsorship sevas from the event (contribution on request).
   sponsorSevas: [
     { name: "Ganapathy Homa Prasada Seva", time: "Morning" },
-    { name: "Mrityunjaya Homa Prasada Seva", time: "Morning" },
+    { name: "Mrityunjaya Homa (Havan) Prasada Seva", time: "Morning" },
     { name: "Breakfast Seva", time: "9:30 AM" },
     { name: "Ayyappa Swamy Prasada Seva", time: "Midday" },
     { name: "Lunch Seva (Temple Bhog)", time: "1:00 PM" },
@@ -177,16 +175,20 @@ window.SITE = {
     bank: "Kasikorn Bank",
     accountName: "Priyadarshini Shamanth",
     accountNo: "741-2-45453-1",
+    nameCheck: "Before you transfer, please double-check that your banking app shows the account name Priyadarshini Shamanth.",
     // Add the registration form link here when available.
     registerUrl: "",
+    // Put the original QR image files in assets/ and their paths here, e.g. "assets/pay-qr.png".
+    payQr: "",
+    registerQr: "",
   },
 
   googleGroup: "https://groups.google.com/g/thaikannadabalaga",
 
   contacts: [
-    { name: "Priyadarshini", phone: "087 716 7976", tel: "+66877167976" },
-    { name: "Kiran", phone: "065 924 6670", tel: "+66659246670" },
-    { name: "Chandana Gangaraju", phone: "080 645 3491", tel: "+66806453491" },
+    { name: "Priyadarshini", role: "Secretary", phone: "087 716 7976", tel: "+66877167976" },
+    { name: "Kiran", role: "Seva enquiries", phone: "065 924 6670", tel: "+66659246670" },
+    { name: "Chandana Gangaraju", role: "Culture Committee", phone: "080 645 3491", tel: "+66806453491" },
   ],
 
   committee: {
@@ -204,20 +206,20 @@ window.SITE = {
   },
 
   sponsors: [
-    { seva: "Title Sponsors", names: ["Dasprakash", "Vrindavan"], featured: true },
+    { seva: "Title Sponsors", names: ["Dasaprakash", "Vrindavan"], featured: true },
     {
       seva: "Bhagavati Seva Prasada",
-      names: ["Krishnan Family", "Kiran & Guru Family", "Shamanth & Priyadarshini Family", "Nitin Family"],
+      names: ["Krishnan Family", "Kiran & Guru Family", "Mr. Shamanth & Mrs. Priyadarshini", "Nitin Family"],
     },
     {
       seva: "Annadanam Seva",
       names: [
         "Michael Family", "Dilip Family", "Jayachandran Family", "Nitin Family", "Kiran Family",
         "Shivaprasad Family", "Rashmi Ambarkhana Family", "Vinay Rai Family", "Dinesh Reddy Mullangi Family",
-        "Janaki Balaji Family", "Ajay & Vani Sharma Family", "Rajeev Mehta Family", "Ramesh M Family",
+        "Janaki Balaji Family", "Mr. Ajay & Mrs. Vani Sharma", "Rajeev Mehta Family", "Ramesh M Family",
         "B.V.L. Narasimha Rao Family", "Pushpa Iyer Family", "Raveendra Amin Family", "Pratheep Kamath Family",
-        "Abhilash Murugan Family", "Shamanth & Priya Family", "Rajath & Ranjeetha Family",
-        "Durga Chandramouli Family", "Balasubramanian Family", "Mohan Das & Sashi Family", "Ramya Suresh Family",
+        "Abhilash Murugan Family", "Mr. Shamanth & Mrs. Priya", "Mr. Rajath & Mrs. Ranjeetha",
+        "Durga Chandramouli Family", "Balasubramanian Family", "Mr. Mohan Das & Mrs. Sashi", "Ramya Suresh Family",
         "Ganesh Mutyala Family", "Deepak Shetty Family", "Tushar Rajyaguru Family", "Prakash SSV Family",
         "Rajesh Dewan Family", "Durairaj Ramasamy Family", "Suchitra Family", "Suman Karkera Family",
       ],
@@ -228,29 +230,29 @@ window.SITE = {
     {
       seva: "Flower Seva",
       names: [
-        "Jayashree Family", "Kavitha Ramesh Family", "Rachana Hegde Family", "Vijeth & Nayana Family",
-        "Mahesh & Family, Satsang", "Guruprasad Bhat Family, Bangalore", "Arun & Chandana Family",
-        "Charu Dua Family", "Harsha Family", "Shamanth & Priya Family",
+        "Jayashree Family", "Kavitha Ramesh Family", "Rachana Hegde Family", "Mr. Vijeth & Mrs. Nayana",
+        "Mahesh & Family, Satsang", "Guruprasad Bhat Family, Bangalore", "Mr. Arun & Mrs. Chandana",
+        "Charu Dua Family", "Harsha Family", "Mr. Shamanth & Mrs. Priya",
       ],
     },
     { seva: "Breakfast Seva", names: ["Patil Family, SV City"] },
     {
       seva: "Lunch Seva",
       names: [
-        "Vijeth & Nayana Family", "Subbu & Ambika Family", "Arun & Chandana Family",
-        "Yashodhara Poojari Family", "Satish & Suprabha Shetty Family", "Shamanth & Priya Family",
+        "Mr. Vijeth & Mrs. Nayana", "Mr. Subbu & Mrs. Ambika", "Mr. Arun & Mrs. Chandana",
+        "Yashodhara Poojari Family", "Mr. Satish & Mrs. Suprabha Shetty", "Mr. Shamanth & Mrs. Priya",
       ],
     },
-    { seva: "Mrityunjaya Homa Prasada Seva", names: ["Krishnan & Kalpana Family", "Vidya Ranga's friend, Chennai"] },
-    { seva: "Ayyappa Swamy Prasada Seva", names: ["Prathap & Hema Family, Liberty Park", "Nitin Family"] },
+    { seva: "Mrityunjaya Homa Prasada Seva", names: ["Mr. Krishnan & Mrs. Kalpana", "Vidya Ranga's friend, Chennai"] },
+    { seva: "Ayyappa Swamy Prasada Seva", names: ["Mr. Prathap & Mrs. Hema, Liberty Park", "Nitin Family"] },
     {
       seva: "Ayyappa Vigraham Seva",
       names: [
-        "Vidhya Ranganadhan Family, Chennai", "Muthu & Shobha Ingalagi Family",
-        "Pratap Swamy Family", "Shamanth & Priya Family",
+        "Vidhya Ranganadhan Family, Chennai", "Mr. Muthu & Mrs. Shobha Ingalagi",
+        "Pratap Swamy Family", "Mr. Shamanth & Mrs. Priya",
       ],
     },
-    { seva: "Priest Vastram Seva", names: ["Nithin & Deeksha Prabhu Family"] },
+    { seva: "Priest Vastram Seva", names: ["Mr. Nithin & Mrs. Deeksha Prabhu"] },
     { seva: "Videography Seva", names: ["Sunil Kothari Family"] },
   ],
 
