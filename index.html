@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thai Kannada Balaga · Bangkok</title>
+  <meta name="description" content="Thai Kannada Balaga, the Kannada community of Bangkok. Ayyappa Swamy & Bhagavati Seva, 29 November 2026 at Vishnu Mandir, Bangkok." />
+  <link rel="icon" href="assets/tkb-logo.webp" type="image/webp" />
+  <meta property="og:title" content="Ayyappa Swamy & Bhagavati Seva · Thai Kannada Balaga" />
+  <meta property="og:description" content="29 November 2026 · Vishnu Mandir, Bangkok" />
+  <meta property="og:image" content="assets/tkb-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#home">
+      <img src="assets/tkb-logo.webp" alt="" width="44" height="44" />
+      <span>
+        <strong>Thai Kannada Balaga</strong>
+        <small lang="kn">ಥಾಯ್ ಕನ್ನಡ ಬಳಗ</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links">
+      <a href="#about">About</a>
+      <a href="#event">Upcoming</a>
+      <a href="#sevas">Sevas</a>
+      <a href="#watch">Watch</a>
+      <a href="#thanks">Sponsors</a>
+      <a href="#past">Past events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <img class="hero-logo" src="assets/tkb-logo.webp" alt="Thai Kannada Balaga logo" width="112" height="112" />
+        <p class="eyebrow" data-text="hero.eyebrow"></p>
+        <h1 data-text="hero.title"></h1>
+        <p class="lead" data-text="hero.text"></p>
+        <a class="hero-event" href="#event">
+          <span class="hero-event-badge">Upcoming</span>
+          <span class="hero-event-title" data-text="event.title"></span>
+          <span><span data-text="event.date"></span> · <span data-text="event.venue"></span></span>
+        </a>
+        <div class="actions">
+          <button class="btn btn-gold" data-open-film>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            Watch the film
+          </button>
+          <a class="btn btn-ghost" href="#sevas">Book a seva</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll down"></a>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <p class="eyebrow" data-text="about.eyebrow"></p>
+          <h2 data-text="about.title"></h2>
+          <div class="about-paras"></div>
+          <div class="stats"></div>
+        </div>
+        <div>
+          <p class="eyebrow">What we celebrate</p>
+          <div class="festivals"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section event" id="event">
+      <div class="wrap event-grid">
+        <div>
+          <p class="eyebrow"><span class="event-status">Upcoming</span> · <span data-text="event.eyebrow"></span></p>
+          <h2 data-text="event.title"></h2>
+          <span class="countdown" hidden></span>
+          <dl class="event-facts">
+            <div><dt>Date</dt><dd data-text="event.date"></dd></div>
+            <div><dt>Venue</dt><dd data-text="event.venue"></dd></div>
+          </dl>
+          <div class="event-text"></div>
+        </div>
+        <div class="partners">
+          <figure>
+            <img src="assets/tkb-logo.webp" alt="Thai Kannada Balaga" width="140" height="140" loading="lazy" />
+            <figcaption>Thai Kannada Balaga</figcaption>
+          </figure>
+          <span class="partners-amp">&amp;</span>
+          <figure>
+            <img src="assets/tat-logo.webp" alt="Telugu Association Thailand" width="140" height="140" loading="lazy" />
+            <figcaption>Telugu Association Thailand</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule" id="schedule">
+      <div class="wrap">
+        <p class="eyebrow">29 November</p>
+        <h2>Programme schedule</h2>
+        <p class="notice" data-text="event.note"></p>
+        <ol class="timeline"></ol>
+
+        <div class="cultural">
+          <h3 class="cultural-title">Cultural programme</h3>
+          <article class="morning">
+            <p class="time" data-text="cultural.morning.time"></p>
+            <h4 data-text="cultural.morning.title"></h4>
+            <p data-text="cultural.morning.text"></p>
+          </article>
+          <ol class="performances"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sevas" id="sevas">
+      <div class="wrap">
+        <p class="eyebrow">Offerings</p>
+        <h2>Sevas</h2>
+        <p class="section-lead">Take part in a seva with your sankalpa and prayers for your family.</p>
+        <div class="seva-grid"></div>
+      </div>
+    </section>
+
+    <section class="section contribute" id="contribute">
+      <div class="wrap narrow">
+        <p class="eyebrow">Registration &amp; payment</p>
+        <h2 data-text="contribute.title"></h2>
+        <p class="section-lead" data-text="contribute.text"></p>
+        <div class="bank-card">
+          <dl>
+            <div><dt>Bank</dt><dd data-text="contribute.bank"></dd></div>
+            <div><dt>Account name</dt><dd data-text="contribute.accountName"></dd></div>
+            <div>
+              <dt>Account no.</dt>
+              <dd class="account-no">
+                <span data-text="contribute.accountNo"></span>
+                <button class="copy" type="button" data-copy="contribute.accountNo">Copy</button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <a class="btn btn-gold register-link" hidden target="_blank" rel="noopener">Register for a seva</a>
+        <p class="assist">For assistance, call <span class="contact-inline"></span></p>
+      </div>
+    </section>
+
+    <section class="section film-section" id="watch">
+      <div class="wrap">
+        <p class="eyebrow" data-text="film.eyebrow"></p>
+        <h2 data-text="film.title"></h2>
+        <p class="section-lead" data-text="film.text"></p>
+        <div class="film-frame">
+          <video class="film-inline" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section thanks" id="thanks">
+      <div class="wrap">
+        <p class="eyebrow">With gratitude</p>
+        <h2>Our sponsors &amp; devotees</h2>
+        <p class="section-lead">This seva is made possible by our generous sponsors and devotees.</p>
+        <div class="sponsor-list"></div>
+        <div class="gratitude"></div>
+      </div>
+    </section>
+
+    <section class="section past" id="past">
+      <div class="wrap">
+        <p class="eyebrow">Our journey</p>
+        <h2>Past events</h2>
+        <p class="section-lead">Festivals and gatherings that have brought our community together over the years.</p>
+        <div class="past-grid"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap narrow">
+        <p class="eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+        <ul class="contact-cards"></ul>
+        <a class="btn btn-ghost-dark fb-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z" /></svg>
+          Follow us on Facebook
+        </a>
+        <p class="assist">Members can also join our <a class="group-link" target="_blank" rel="noopener">Google Group</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logos">
+      <img src="assets/tkb-logo.webp" alt="Thai Kannada Balaga" width="56" height="56" loading="lazy" />
+      <img src="assets/tat-logo.webp" alt="Telugu Association Thailand" width="56" height="56" loading="lazy" />
+    </div>
+    <p><strong>Thai Kannada Balaga</strong> · <span lang="kn">ಥಾಯ್ ಕನ್ನಡ ಬಳಗ</span></p>
+    <p class="footer-small">Bangkok, Thailand · Swamiye Saranam Ayyappa</p>
+  </footer>
+
+  <dialog class="film" aria-label="Ayyappa Swamy & Bhagavati Seva film">
+    <button class="film-close" aria-label="Close video">&times;</button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

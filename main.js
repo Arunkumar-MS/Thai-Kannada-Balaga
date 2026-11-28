@@ -1,0 +1,200 @@
+(function () {
+  const site = window.SITE;
+  const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), site);
+  const $ = (sel) => document.querySelector(sel);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  // Simple text slots
+  document.querySelectorAll("[data-text]").forEach((node) => {
+    const value = get(node.dataset.text);
+    if (value) node.textContent = value;
+  });
+
+  // About
+  site.about.text.forEach((p) => $(".about-paras").appendChild(el("p", "", p)));
+  site.about.stats.forEach((s) => {
+    const card = el("div", "stat");
+    card.appendChild(el("strong", "", s.value));
+    card.appendChild(el("span", "", s.label));
+    $(".stats").appendChild(card);
+  });
+  site.about.festivals.forEach((f) => {
+    const card = el("div", "festival");
+    card.appendChild(el("span", "festival-icon", f.icon));
+    card.appendChild(el("h3", "", f.name));
+    card.appendChild(el("p", "", f.text));
+    $(".festivals").appendChild(card);
+  });
+
+  // Event status: upcoming until the day ends, then it moves to past events
+  const start = new Date(site.event.iso);
+  const endOfDay = new Date(start.getTime() + 18 * 3600 * 1000);
+  const now = new Date();
+  const isPast = now > endOfDay;
+  const isToday = !isPast && now >= new Date(start.getTime() - 6 * 3600 * 1000);
+  const days = Math.ceil((start - now) / 86400000);
+  const status = isPast ? "Recent" : isToday ? "Today" : "Upcoming";
+  $(".event-status").textContent = status;
+  $(".hero-event-badge").textContent = status;
+  if (!isPast) {
+    const cd = $(".countdown");
+    cd.textContent = isToday ? "Happening today" : days === 1 ? "Tomorrow" : `In ${days} days`;
+    cd.hidden = false;
+  }
+  site.event.text.forEach((p) => $(".event-text").appendChild(el("p", "", p)));
+
+  // Schedule
+  site.schedule.forEach((s) => {
+    const li = el("li", s.highlight ? "is-highlight" : "");
+    li.appendChild(el("span", "time", s.time));
+    li.appendChild(el("span", "item", s.item));
+    $(".timeline").appendChild(li);
+  });
+  site.cultural.evening.forEach((p) => {
+    const li = el("li");
+    li.appendChild(el("span", "time", p.time));
+    li.appendChild(el("h4", "", p.item));
+    li.appendChild(el("p", "", p.by));
+    $(".performances").appendChild(li);
+  });
+
+  // Sevas
+  site.sevas.forEach((s) => {
+    const card = el("article", "seva-card" + (s.highlight ? " is-highlight" : ""));
+    card.appendChild(el("h3", "", s.name));
+    const meta = el("div", "seva-meta");
+    meta.appendChild(el("span", "seva-amount", s.amount));
+    meta.appendChild(el("span", "seva-time", s.time));
+    card.appendChild(meta);
+    card.appendChild(el("p", "", s.about));
+    card.appendChild(el("p", "", s.join));
+    const btn = el("a", "btn btn-gold", "How to contribute");
+    btn.href = "#contribute";
+    card.appendChild(btn);
+    $(".seva-grid").appendChild(card);
+  });
+
+  // Contribute
+  const reg = $(".register-link");
+  if (site.contribute.registerUrl) {
+    reg.href = site.contribute.registerUrl;
+    reg.hidden = false;
+  }
+  document.querySelectorAll("[data-copy]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(get(btn.dataset.copy));
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy"), 1800);
+      } catch (e) {}
+    })
+  );
+  const phoneLink = (c) => {
+    const a = el("a", "", `${c.name} ${c.phone}`);
+    a.href = `tel:${c.tel}`;
+    return a;
+  };
+  const inline = $(".contact-inline");
+  site.contacts.forEach((c, i) => {
+    if (i) inline.append(" or ");
+    inline.appendChild(phoneLink(c));
+  });
+
+  // Sponsors
+  site.sponsors.forEach((group) => {
+    const card = el("article", "sponsor-group" + (group.featured ? " is-featured" : ""));
+    card.appendChild(el("h3", "", group.seva));
+    const ul = el("ul");
+    group.names.forEach((n) => ul.appendChild(el("li", "", n)));
+    card.appendChild(ul);
+    $(".sponsor-list").appendChild(card);
+  });
+  site.gratitude.forEach((g) => {
+    const card = el("article", "gratitude-card");
+    card.appendChild(el("h3", "", g.title));
+    card.appendChild(el("p", "", g.text));
+    if (g.people) {
+      const ul = el("ul", "people");
+      g.people.forEach((p) => ul.appendChild(el("li", "", p)));
+      card.appendChild(ul);
+    }
+    $(".gratitude").appendChild(card);
+  });
+
+  // Past events (this seva joins the list once it is over)
+  const past = isPast
+    ? [{ when: site.event.date, name: site.event.title, text: `${site.event.venue}. ${site.event.presentedBy}.`, recent: true }, ...site.past]
+    : site.past;
+  past.forEach((p) => {
+    const card = el("article", "past-card" + (p.recent ? " is-recent" : ""));
+    card.appendChild(el("span", "when", p.when));
+    card.appendChild(el("h3", "", p.name));
+    card.appendChild(el("p", "", p.text));
+    $(".past-grid").appendChild(card);
+  });
+
+  // Contact
+  site.contacts.forEach((c) => {
+    const li = el("li");
+    const a = el("a");
+    a.href = `tel:${c.tel}`;
+    a.appendChild(el("strong", "", c.name));
+    a.appendChild(el("span", "", c.phone));
+    li.appendChild(a);
+    $(".contact-cards").appendChild(li);
+  });
+  $(".fb-link").href = site.facebook;
+  $(".group-link").href = site.googleGroup;
+
+  // Hero background loop (muted). Skipped for reduced motion.
+  const heroVideo = $(".hero-video");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.src = site.hero.video;
+    heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
+  }
+
+  // Inline film, showing a frame a few seconds in as its poster
+  const inlineFilm = $(".film-inline");
+  inlineFilm.src = site.hero.film + "#t=4";
+
+  // Full film in a dialog, with sound
+  const dialog = $("dialog.film");
+  const dialogVideo = dialog.querySelector("video");
+  document.querySelectorAll("[data-open-film]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      inlineFilm.pause();
+      if (!dialogVideo.src) dialogVideo.src = site.hero.film;
+      dialog.showModal();
+      dialogVideo.currentTime = 0;
+      dialogVideo.play().catch(() => {});
+    })
+  );
+  const closeFilm = () => dialog.close();
+  dialog.querySelector(".film-close").addEventListener("click", closeFilm);
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) closeFilm();
+  });
+  dialog.addEventListener("close", () => dialogVideo.pause());
+
+  // Mobile nav
+  const nav = $(".nav");
+  const toggle = $(".nav-toggle");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  document.querySelectorAll(".nav-links a").forEach((a) =>
+    a.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    })
+  );
+  const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
