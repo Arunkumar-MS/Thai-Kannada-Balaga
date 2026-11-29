@@ -219,6 +219,24 @@
     heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
   }
 
+  // Live stream in the hero (YouTube). Hidden when no video id is set.
+  const live = site.hero.live;
+  if (live && live.youtubeId) {
+    const id = encodeURIComponent(live.youtubeId);
+    const box = $(".hero-live");
+    const player = $(".hero-live-player");
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3`;
+    player.title = live.title || "Live stream";
+    const liveStart = live.start ? new Date(live.start) : null;
+    const liveEnd = liveStart && new Date(liveStart.getTime() + 6 * 3600 * 1000);
+    const nowTs = new Date();
+    let liveText = "Live stream";
+    if (liveStart && nowTs < liveStart) liveText = `Live today · ${live.startLabel || "starts soon"}`;
+    else if (liveStart && nowTs <= liveEnd) liveText = "Live now";
+    $(".hero-live-text").textContent = liveText;
+    box.hidden = false;
+  }
+
   // Inline film, showing a frame a few seconds in as its poster
   const inlineFilm = $(".film-inline");
   inlineFilm.src = site.hero.film + "#t=4";
