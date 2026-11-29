@@ -225,7 +225,7 @@
     const id = encodeURIComponent(live.youtubeId);
     const box = $(".hero-live");
     const player = $(".hero-live-player");
-    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0`;
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3`;
     player.title = live.title || "Live stream";
     const liveStart = live.start ? new Date(live.start) : null;
     const liveEnd = liveStart && new Date(liveStart.getTime() + 6 * 3600 * 1000);
@@ -234,7 +234,6 @@
     if (liveStart && nowTs < liveStart) liveText = `Live today · ${live.startLabel || "starts soon"}`;
     else if (liveStart && nowTs <= liveEnd) liveText = "Live now";
     $(".hero-live-text").textContent = liveText;
-    $(".hero-live-link").href = `https://www.youtube.com/watch?v=${id}`;
     box.hidden = false;
   }
 
