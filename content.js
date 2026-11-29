@@ -13,7 +13,7 @@ window.SITE = {
     film: "assets/pooja-film.mp4",
     // YouTube live stream shown in the hero. Set youtubeId to "" to hide it.
     live: {
-      youtubeId: "xRh8s4COyc8",
+      youtubeId: "p9tPwRPRvqA",
       title: "Ayyappa Abhishekam & Bhajanai live stream",
       start: "2026-11-29T10:00:00+07:00", // 10:00 AM Bangkok time
       startLabel: "10:00 AM Bangkok time",
