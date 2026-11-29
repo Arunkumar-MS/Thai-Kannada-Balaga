@@ -234,6 +234,7 @@
     if (liveStart && nowTs < liveStart) liveText = `Live today · ${live.startLabel || "starts soon"}`;
     else if (liveStart && nowTs <= liveEnd) liveText = "Live now";
     $(".hero-live-text").textContent = liveText;
+    $(".hero-live-link").href = `https://www.youtube.com/watch?v=${id}`;
     box.hidden = false;
   }
 
