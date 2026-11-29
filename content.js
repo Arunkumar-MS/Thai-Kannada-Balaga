@@ -11,6 +11,12 @@ window.SITE = {
     text: "The Kannada community of Bangkok, celebrating our culture, our festivals and our faith together.",
     video: "assets/hero-loop.mp4",
     film: "assets/pooja-film.mp4",
+    // YouTube live stream shown in the hero. Set youtubeId to "" to hide it.
+    live: {
+      youtubeId: "xRh8s4COyc8",
+      label: "Live now",
+      title: "Watch the live stream",
+    },
   },
 
   about: {
