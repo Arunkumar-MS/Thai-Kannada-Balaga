@@ -273,5 +273,45 @@ window.SITE = {
       title: "Vishnu Chethan & the Logistics Team",
       text: "For bringing over seventy percent of our puja items from India, every suitcase packed with care under the guidance of Anand Swami.",
     },
+    {
+      title: "The Live Stream Team",
+      text: "For arranging the live stream so that devotees near and far could be part of the seva.",
+      people: ["Nagaraj Prasad", "Krishnan Sir", "Shrivatsa"],
+    },
+    {
+      title: "Ayyappa Swamy & Devi Art and Workshop",
+      text: "For the beautiful Ayyappa Swamy and Devi artwork, and for the art workshop.",
+      people: ["Nutan", "Naveen"],
+    },
+    {
+      title: "The Ambassador Art Piece",
+      text: "For creating the ambassador art piece.",
+      people: ["Prisha"],
+    },
+    {
+      title: "The Pooja Items Team",
+      text: "For endless running around to source local goods, so that every pooja was fully prepared.",
+    },
+    {
+      title: "All Our Cultural Performers",
+      text: "For the music, dance and devotion that filled the afternoon.",
+    },
+    {
+      title: "Telugu Association Thailand",
+      text: "For their support and for presenting this seva together with us.",
+    },
+    {
+      title: "Decor",
+      text: "For decorating the venue so beautifully.",
+      people: ["Shwetha Harika"],
+    },
+    {
+      title: "Our Younger Volunteers",
+      text: "For their energy, their help, and for carrying our culture forward.",
+    },
+    {
+      title: "All Our Volunteers",
+      text: "For their selfless work, before, during and after the seva. Thank you.",
+    },
   ],
 };
