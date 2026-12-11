@@ -316,7 +316,12 @@ h3 { font-size: 1.5rem; font-weight: 600; }
   border: 1px solid rgba(232,200,121,.5); color: #fff;
 }
 .event-subnav a:hover { background: rgba(255,255,255,.12); }
-.event-overview .wrap { max-width: 760px; }
+.overview-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.poster { margin: 0; }
+.poster-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(107,26,26,.2); }
+.poster-btn img { width: 100%; height: auto; transition: transform .4s; }
+.poster-btn:hover img { transform: scale(1.02); }
+.poster figcaption { margin-top: 10px; text-align: center; font-size: .85rem; color: var(--muted); }
 .event-overview .event-text p { color: var(--muted); font-size: 1.1rem; }
 .event-feature { border-radius: var(--radius); background: var(--maroon); color: #fff; padding: clamp(28px, 5vw, 48px); }
 .event-feature .when { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-soft); }
@@ -324,6 +329,61 @@ h3 { font-size: 1.5rem; font-weight: 600; }
 .event-feature .meta { color: var(--gold-soft); margin: 0 0 14px; }
 .event-feature p { max-width: 680px; color: rgba(251,245,234,.85); }
 .event-feature .btn { margin-top: 12px; }
+
+/* Photos & videos */
+.media { background: #fff; border-block: 1px solid var(--line); }
+.media-sub { margin: 56px 0 16px; font-size: 1.6rem; }
+.media-count { font-family: var(--sans); font-size: .9rem; font-weight: 500; color: var(--muted); }
+.video { margin: 0; }
+.video-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 16px 40px rgba(42,12,12,.2); }
+.video-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.video-cover img { width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .5s, opacity .3s; }
+.video-cover:hover img { transform: scale(1.04); opacity: 1; }
+.video-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(42,12,12,.55)); }
+.video-play {
+  position: absolute; z-index: 1; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--maroon-deep);
+  box-shadow: 0 8px 30px rgba(0,0,0,.4); transition: transform .2s;
+}
+.video-cover:hover .video-play { transform: scale(1.08); }
+.video-play svg { width: 30px; height: 30px; fill: currentColor; margin-left: 3px; }
+.video.is-featured .video-play { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+.video.is-featured .video-play svg { width: 40px; height: 40px; }
+.video-player { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+.video figcaption strong { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--maroon); }
+.video figcaption span { color: var(--muted); font-size: .92rem; }
+.video.is-featured figcaption strong { font-size: 1.7rem; }
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.video-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.photo { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--cream-2); aspect-ratio: 4 / 3; cursor: zoom-in; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.photo:hover img { transform: scale(1.06); }
+.photo-more-row { margin-top: 28px; text-align: center; }
+.photo-more[hidden] { display: none; }
+.video-cover:focus-visible, .photo:focus-visible, .poster-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Photo viewer */
+dialog.lightbox {
+  width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0;
+  background: rgba(20,6,6,.94); color: #fff;
+}
+dialog.lightbox[open] { display: grid; place-items: center; }
+dialog.lightbox::backdrop { background: rgba(20,6,6,.94); }
+.lightbox-img { max-width: min(94vw, 1500px); max-height: 86dvh; width: auto; height: auto; object-fit: contain; border-radius: 6px; transition: opacity .2s; }
+.lightbox-img.is-loading { opacity: .25; }
+.lightbox-close, .lightbox-nav {
+  position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; line-height: 1; transition: background .2s;
+}
+.lightbox-close:hover, .lightbox-nav:hover { background: rgba(255,255,255,.28); }
+.lightbox-close { top: 16px; right: 16px; width: 44px; height: 44px; font-size: 1.8rem; }
+.lightbox-nav { top: 50%; width: 52px; height: 52px; margin-top: -26px; font-size: 2.2rem; padding-bottom: 4px; }
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+dialog.lightbox.is-single .lightbox-nav { display: none; }
+.lightbox-count { position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; text-align: center; font-size: .9rem; opacity: .8; }
 
 /* Past events */
 .past { background: #fff; border-top: 1px solid var(--line); }
@@ -388,10 +448,17 @@ h3 { font-size: 1.5rem; font-weight: 600; }
 @media (max-width: 900px) {
   .about-grid, .event-grid, .contact-grid { grid-template-columns: 1fr; }
   .seva-grid, .gratitude, .officers { grid-template-columns: 1fr; }
+  .overview-grid, .video-grid { grid-template-columns: 1fr; }
+  .poster { max-width: 420px; }
   .culture-list { grid-template-columns: 1fr 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 520px) {
+  .video-grid-2 { grid-template-columns: 1fr; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .lightbox-nav { width: 44px; height: 44px; margin-top: -22px; font-size: 1.9rem; }
+  .lightbox-prev { left: 6px; }
+  .lightbox-next { right: 6px; }
   .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .stat strong { font-size: 1.7rem; }
   .partners img { width: 110px; height: 110px; }
