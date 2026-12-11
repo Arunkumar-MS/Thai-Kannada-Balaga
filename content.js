@@ -61,15 +61,51 @@ window.SITE = {
     },
   ],
 
+  // The recent event. Its full write-up lives on its own page (see `page`).
   event: {
+    page: "ayyappa-bhagavati-seva-2026.html",
     eyebrow: "Thailand 2026",
     title: "Ayyappa Swamy & Bhagavati Seva",
     date: "Sunday, 29 November 2026",
     venue: "Vishnu Mandir, Bangkok",
+    address: "Vishnu Mandir (Wat Vishnu), Charoen Rat Road, Sathon, Bangkok 10120",
+    mapQuery: "Wat Vishnu Mandir, Charoen Rat Road, Sathon, Bangkok",
+    // Used for the countdown and to move the event into "Past events" afterwards.
+    iso: "2026-11-29T05:30:00+07:00",
     presentedBy: "Thai Kannada Balaga in association with Telugu Association Thailand",
     text: [
       "For the very first time, Thai Kannada Balaga, together with Telugu Association Thailand, brings a full day of Ganapathy Homa, Mrityunjaya Homa (Havan), Ayyappa Abhisheka, bhajans and the Durga Deepa Seva (Bhagavati Seva) to Bangkok.",
       "We pray to Bhagavathi Amma and Lord Ayyappa to shower their divine grace, health and prosperity upon all the people of Bangkok and across Thailand.",
+    ],
+    note: "For the evening pooja, please arrive by 4:00 to 4:30 PM for a smooth start.",
+  },
+
+  schedule: [
+    { time: "5:30 – 6:30 AM", item: "Ganapathy Homa" },
+    { time: "8:00 – 9:30 AM", item: "Mrityunjaya Homa (Havan)" },
+    { time: "9:30 AM", item: "Breakfast" },
+    { time: "10:30 AM – 12:30 PM", item: "Ayyappa Abhisheka & Neelanjanam Seva" },
+    { time: "12:45 – 1:00 PM", item: "Aarti" },
+    { time: "1:00 PM", item: "Temple Bhog (Lunch)" },
+    { time: "4:00 – 6:00 PM", item: "Cultural Programme" },
+    { time: "6:15 – 8:00 PM", item: "Durga Deepa Seva (Bhagavati Seva)", highlight: true },
+    { time: "8:00 PM onwards", item: "Prasad (Annadana)" },
+  ],
+
+  cultural: {
+    morning: {
+      title: "A Divine Musical Offering",
+      time: "10:30 AM – 12:30 PM",
+      text:
+        "A devotional bhajan recital by Neelkanta Bhajana Mandali featuring Mr. Vasant Swamy & Ms. Yashmitha Vasanth, joined by Mr. Krishnan Parmeshwaran of the Ayyappa Bhajan Group, and supported by special young talent Master Anish Sagar.",
+    },
+    evening: [
+      { time: "4:15 – 4:30 PM", item: "Kathak recital on “Bhairavi Devi”", by: "ICCR" },
+      { time: "4:30 – 4:45 PM", item: "Bharatanatyam recital on “Mahishasura Mardini”", by: "Mr. Peerasil Noibaht & Group" },
+      { time: "4:45 – 5:00 PM", item: "Musical offering of bhajans", by: "Jivanmuktas" },
+      { time: "5:00 – 5:15 PM", item: "Bharatanatyam recital on “Sri Jagadeeshwari” (Ragam Ahir Bhairav)", by: "Soundarya Natya Kalalaya Foundation, Bangkok" },
+      { time: "5:15 – 5:30 PM", item: "Hindustani vocal recital", by: "Ms. Sagarika & Group" },
+      { time: "5:30 – 5:45 PM", item: "Chanting of Bhagavad Gita chapters 15 & 16", by: "Geeta Pariwar Thailand" },
     ],
   },
 
@@ -77,6 +113,7 @@ window.SITE = {
     {
       name: "Ganapathy Homa Seva",
       amount: "THB 5,001",
+      time: "5:30 – 6:30 AM",
       about:
         "A sacred fire ritual to Lord Ganesha, the remover of obstacles, invoked at the start of every auspicious undertaking.",
       join: "Take part with prayers and sankalpa for your family, children, education, career and new endeavours.",
@@ -84,6 +121,7 @@ window.SITE = {
     {
       name: "Mrityunjaya Homa (Havan) Seva",
       amount: "THB 3,001",
+      time: "8:00 – 9:30 AM",
       about:
         "The Maha Mrityunjaya Homa is a traditional Vedic fire offering to Lord Shiva in His Mrityunjaya form, the one who conquers death and grants strength and protection.",
       significance:
@@ -93,12 +131,14 @@ window.SITE = {
     {
       name: "Ayyappa Swamy Abhisheka Seva",
       amount: "THB 2,001",
+      time: "10:30 AM – 12:30 PM",
       about:
         "The deity is ceremonially bathed with devotional offerings, performed with reverence and gratitude to Lord Dharma Sastha.",
       join: "Join the abhisheka and bhajans, and seek blessings for discipline, courage, harmony and well-being.",
     },
     {
       name: "Neelanjanam Seva",
+      time: "10:30 AM – 12:30 PM",
       about:
         "The traditional offering of a sesame-oil lamp to Lord Ayyappa, performed together with the Abhisheka.",
       join: "Light the lamp with your prayers, seeking Sri Ayyappa Swamy's protection from obstacles and hardship.",
@@ -106,6 +146,7 @@ window.SITE = {
     {
       name: "Durga Deepa Seva (Bhagavati Seva)",
       amount: "THB 3,001",
+      time: "6:15 – 8:00 PM",
       about:
         "Traditional worship of Goddess Bhagavati and Durga, the divine mother of strength, compassion and protection.",
       join: "Offer sankalpa and prayers for yourself, your family and your elders, for health, strength and peace.",
@@ -115,20 +156,20 @@ window.SITE = {
 
   // Sponsorship sevas from the event (contribution on request).
   sponsorSevas: [
-    { name: "Ganapathy Homa Prasada Seva" },
-    { name: "Mrityunjaya Homa (Havan) Prasada Seva" },
-    { name: "Breakfast Seva" },
-    { name: "Ayyappa Swamy Prasada Seva" },
-    { name: "Lunch Seva (Temple Bhog)" },
-    { name: "Bhagavati Seva Prasada" },
-    { name: "Annadanam Seva" },
-    { name: "Flower Seva" },
-    { name: "Ghee Seva" },
-    { name: "Jaggery Seva" },
-    { name: "Honey Seva" },
-    { name: "Ayyappa Vigraham Seva" },
-    { name: "Priest Vastram Seva" },
-    { name: "Videography Seva" },
+    { name: "Ganapathy Homa Prasada Seva", time: "Morning" },
+    { name: "Mrityunjaya Homa (Havan) Prasada Seva", time: "Morning" },
+    { name: "Breakfast Seva", time: "9:30 AM" },
+    { name: "Ayyappa Swamy Prasada Seva", time: "Midday" },
+    { name: "Lunch Seva (Temple Bhog)", time: "1:00 PM" },
+    { name: "Bhagavati Seva Prasada", time: "Evening" },
+    { name: "Annadanam Seva", time: "8:00 PM onwards" },
+    { name: "Flower Seva", time: "All day" },
+    { name: "Ghee Seva", time: "All day" },
+    { name: "Jaggery Seva", time: "All day" },
+    { name: "Honey Seva", time: "All day" },
+    { name: "Ayyappa Vigraham Seva", time: "All day" },
+    { name: "Priest Vastram Seva", time: "All day" },
+    { name: "Videography Seva", time: "All day" },
   ],
 
   contribute: {
