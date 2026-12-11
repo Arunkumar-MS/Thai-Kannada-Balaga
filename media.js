@@ -5,12 +5,15 @@ window.MEDIA = {
   // The event poster (shown beside the overview).
   poster: "1dy60K0xG8St1mdtiTuvtjInRDLONgyOq",
 
-  // Featured video. `posterPhoto` is the number of a gallery photo used as its cover.
+  // Featured video, hosted on the site (a web-friendly copy of the Drive file) so it
+  // plays natively on every phone and browser.
   highlight: {
     title: "Pooja highlights",
     sub: "29 November 2026",
+    src: "assets/pooja-highlights.mp4",
+    poster: "assets/pooja-highlights-poster.jpg",
+    // Original on Drive, kept as a fallback link.
     driveId: "1W5HJDazZHZ7lFmKQdFPgZkmInwZvWg8V",
-    posterPhoto: 121,
   },
 
   // YouTube recordings of the two sessions (covers are gallery photos).
