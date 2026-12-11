@@ -31,37 +31,7 @@
     $(".festivals").appendChild(card);
   });
 
-  // Event status: upcoming until the day ends, then it moves to past events
-  const start = new Date(site.event.iso);
-  const endOfDay = new Date(start.getTime() + 18 * 3600 * 1000);
-  const now = new Date();
-  const isPast = now > endOfDay;
-  const isToday = !isPast && now >= new Date(start.getTime() - 6 * 3600 * 1000);
-  const days = Math.ceil((start - now) / 86400000);
-  const status = isPast ? "Recent" : isToday ? "Today" : "Upcoming";
-  $(".event-status").textContent = status;
-  $(".hero-event-badge").textContent = status;
-  if (!isPast) {
-    const cd = $(".countdown");
-    cd.textContent = isToday ? "Happening today" : days === 1 ? "Tomorrow" : `In ${days} days`;
-    cd.hidden = false;
-  }
   site.event.text.forEach((p) => $(".event-text").appendChild(el("p", "", p)));
-
-  // Schedule
-  site.schedule.forEach((s) => {
-    const li = el("li", s.highlight ? "is-highlight" : "");
-    li.appendChild(el("span", "time", s.time));
-    li.appendChild(el("span", "item", s.item));
-    $(".timeline").appendChild(li);
-  });
-  site.cultural.evening.forEach((p) => {
-    const li = el("li");
-    li.appendChild(el("span", "time", p.time));
-    li.appendChild(el("h4", "", p.item));
-    li.appendChild(el("p", "", p.by));
-    $(".performances").appendChild(li);
-  });
 
   // Sevas
   site.sevas.forEach((s) => {
@@ -69,7 +39,6 @@
     card.appendChild(el("h3", "", s.name));
     const meta = el("div", "seva-meta");
     meta.appendChild(el("span", "seva-amount", s.amount || "Contribution on request"));
-    meta.appendChild(el("span", "seva-time", s.time));
     card.appendChild(meta);
     card.appendChild(el("p", "", s.about));
     if (s.significance) card.appendChild(el("p", "", s.significance));
@@ -83,7 +52,6 @@
   site.sponsorSevas.forEach((s) => {
     const li = el("li");
     li.appendChild(el("strong", "", s.name));
-    li.appendChild(el("span", "", s.time));
     $(".sponsor-seva-list").appendChild(li);
   });
 
@@ -169,10 +137,8 @@
     $(".gratitude").appendChild(card);
   });
 
-  // Past events (this seva joins the list once it is over)
-  const past = isPast
-    ? [{ when: site.event.date, name: site.event.title, text: `${site.event.venue}. ${site.event.presentedBy}.`, recent: true }, ...site.past]
-    : site.past;
+  // Past events (the recent seva first)
+  const past = [{ when: site.event.date, name: site.event.title, text: `${site.event.venue}. ${site.event.presentedBy}.`, recent: true }, ...site.past];
   past.forEach((p) => {
     const card = el("article", "past-card" + (p.recent ? " is-recent" : ""));
     card.appendChild(el("span", "when", p.when));
@@ -205,37 +171,11 @@
   $(".ig-link").href = site.instagram;
   $(".group-link").href = site.googleGroup;
 
-  // Map and directions to the venue
-  const q = encodeURIComponent(site.event.mapQuery);
-  $(".map-frame").src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
-  document.querySelectorAll(".directions-link").forEach(
-    (a) => (a.href = `https://www.google.com/maps/dir/?api=1&destination=${q}`)
-  );
-
   // Hero background loop (muted). Skipped for reduced motion.
   const heroVideo = $(".hero-video");
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     heroVideo.src = site.hero.video;
     heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
-  }
-
-  // Live stream in the hero (YouTube). Hidden when no video id is set.
-  const live = site.hero.live;
-  if (live && live.youtubeId) {
-    const id = encodeURIComponent(live.youtubeId);
-    const box = $(".hero-live");
-    const player = $(".hero-live-player");
-    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3`;
-    player.title = live.title || "Live stream";
-    const liveStart = live.start ? new Date(live.start) : null;
-    const liveEnd = liveStart && new Date(liveStart.getTime() + 6 * 3600 * 1000);
-    const nowTs = new Date();
-    let liveText = "Live stream";
-    if (liveStart && nowTs < liveStart) liveText = `Live today · ${live.startLabel || "starts soon"}`;
-    else if (liveStart && nowTs <= liveEnd) liveText = "Live now";
-    $(".hero-live-text").textContent = liveText;
-    $(".hero-live-link").href = `https://www.youtube.com/watch?v=${id}`;
-    box.hidden = false;
   }
 
   // Inline film, showing a frame a few seconds in as its poster
