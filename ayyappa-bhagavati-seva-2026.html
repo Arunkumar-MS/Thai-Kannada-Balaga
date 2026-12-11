@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayyappa Swamy & Bhagavati Seva 2026 · Thai Kannada Balaga</title>
+  <meta name="description" content="Ayyappa Swamy & Bhagavati Seva, 29 November 2026 at Vishnu Mandir, Bangkok: programme, sevas, film and our sponsors and volunteers." />
+  <link rel="icon" href="assets/tkb-logo.webp" type="image/webp" />
+  <meta property="og:title" content="Ayyappa Swamy & Bhagavati Seva · Thai Kannada Balaga" />
+  <meta property="og:description" content="29 November 2026 · Vishnu Mandir, Bangkok" />
+  <meta property="og:image" content="assets/tkb-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html#home">
+      <img src="assets/tkb-logo.webp" alt="" width="44" height="44" />
+      <span>
+        <strong>Thai Kannada Balaga</strong>
+        <small lang="kn">ಥಾಯ್ ಕನ್ನಡ ಬಳಗ</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#committee">Committee</a>
+      <a href="events.html">Events</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero event-hero">
+      <div class="wrap">
+        <a class="back-link" href="events.html">&larr; All events</a>
+        <p class="eyebrow">Recent event · <span data-text="event.eyebrow"></span></p>
+        <h1 data-text="event.title"></h1>
+        <dl class="event-facts on-dark">
+          <div><dt>Date</dt><dd data-text="event.date"></dd></div>
+          <div><dt>Venue</dt><dd data-text="event.venue"></dd></div>
+          <div><dt>Address</dt><dd data-text="event.address"></dd></div>
+        </dl>
+        <p class="presented" data-text="event.presentedBy"></p>
+        <nav class="event-subnav" aria-label="On this page">
+          <a href="#overview">Overview</a>
+          <a href="#programme">Programme</a>
+          <a href="#sevas">Sevas</a>
+          <a href="#watch">Film</a>
+          <a href="#thanks">Sponsors &amp; thanks</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section event-overview" id="overview">
+      <div class="wrap narrow-left">
+        <p class="eyebrow">About this event</p>
+        <h2>A full day of prayer and devotion</h2>
+        <div class="event-text"></div>
+      </div>
+    </section>
+
+    <section class="section schedule" id="programme">
+      <div class="wrap">
+        <p class="eyebrow">Programme</p>
+        <h2>Programme schedule</h2>
+                <ol class="timeline"></ol>
+
+        <div class="cultural">
+          <h3 class="cultural-title">Cultural programme</h3>
+          <article class="morning">
+            <p class="time" data-text="cultural.morning.time"></p>
+            <h4 data-text="cultural.morning.title"></h4>
+            <p data-text="cultural.morning.text"></p>
+          </article>
+          <ol class="performances"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sevas" id="sevas">
+      <div class="wrap">
+        <p class="eyebrow">Offerings</p>
+        <h2>Sevas</h2>
+        <p class="section-lead">The sevas offered at this event, with prayers and sankalpa for family and community.</p>
+        <div class="seva-grid"></div>
+
+        <div class="sponsor-sevas">
+          <h3>Sponsorship sevas</h3>
+          <p>Prasada, annadanam and materials for the pooja, offered by our sponsors.</p>
+          <ul class="sponsor-seva-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section film-section" id="watch">
+      <div class="wrap">
+        <p class="eyebrow" data-text="film.eyebrow"></p>
+        <h2 data-text="film.title"></h2>
+        <p class="section-lead" data-text="film.text"></p>
+        <div class="film-frame">
+          <video class="film-inline" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section thanks" id="thanks">
+      <div class="wrap">
+        <p class="eyebrow">With gratitude</p>
+        <h2>Our sponsors &amp; devotees</h2>
+        <p class="section-lead">This seva was made possible by our generous sponsors and devotees.</p>
+        <div class="sponsor-list"></div>
+        <div class="gratitude"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logos">
+      <img src="assets/tkb-logo.webp" alt="Thai Kannada Balaga" width="56" height="56" loading="lazy" />
+    </div>
+    <p><strong>Thai Kannada Balaga</strong> · <span lang="kn">ಥಾಯ್ ಕನ್ನಡ ಬಳಗ</span></p>
+    <p class="footer-small">Bangkok, Thailand · Swamiye Saranam Ayyappa</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="common.js"></script>
+  <script src="event-page.js"></script>
+</body>
+</html>
