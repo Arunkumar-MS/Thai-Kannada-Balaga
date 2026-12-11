@@ -97,6 +97,18 @@
   function videoCard(v, featured) {
     const fig = el("figure", "video" + (featured ? " is-featured" : ""));
     const stage = el("div", "video-stage");
+    if (v.src) {
+      // Hosted on the site: a normal video player
+      const vid = el("video", "video-native");
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+      vid.poster = v.poster;
+      vid.src = v.src;
+      vid.setAttribute("aria-label", v.title);
+      stage.appendChild(vid);
+      return finish(fig, stage, v, false);
+    }
     const btn = el("button", "video-cover");
     btn.type = "button";
     btn.setAttribute("aria-label", `Play ${v.title}`);
@@ -116,10 +128,21 @@
       stage.replaceChildren(frame);
     });
     stage.appendChild(btn);
+    return finish(fig, stage, v, !!v.driveId);
+  }
+  function finish(fig, stage, v, driveFallback) {
     fig.appendChild(stage);
     const cap = el("figcaption");
     cap.appendChild(el("strong", "", v.title));
     if (v.sub) cap.appendChild(el("span", "", v.sub));
+    if (driveFallback) {
+      // Google's embedded player is unreliable on some phones
+      const a = el("a", "video-fallback", "Not playing? Open in Google Drive");
+      a.href = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      cap.appendChild(a);
+    }
     fig.appendChild(cap);
     return fig;
   }
