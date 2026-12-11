@@ -48,6 +48,7 @@
         <p class="presented" data-text="event.presentedBy"></p>
         <nav class="event-subnav" aria-label="On this page">
           <a href="#overview">Overview</a>
+          <a href="#media">Photos &amp; videos</a>
           <a href="#programme">Programme</a>
           <a href="#sevas">Sevas</a>
           <a href="#watch">Film</a>
@@ -57,10 +58,40 @@
     </section>
 
     <section class="section event-overview" id="overview">
-      <div class="wrap narrow-left">
-        <p class="eyebrow">About this event</p>
-        <h2>A full day of prayer and devotion</h2>
-        <div class="event-text"></div>
+      <div class="wrap overview-grid">
+        <div>
+          <p class="eyebrow">About this event</p>
+          <h2>A full day of prayer and devotion</h2>
+          <div class="event-text"></div>
+        </div>
+        <figure class="poster">
+          <button class="poster-btn" type="button" aria-label="View the event poster full size">
+            <img alt="Event poster: Thai Kannada Balaga in association with Telugu Association Thailand, programme schedule" width="800" height="841" loading="lazy" referrerpolicy="no-referrer" />
+          </button>
+          <figcaption>Event poster</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section media" id="media">
+      <div class="wrap">
+        <p class="eyebrow">Photos &amp; videos</p>
+        <h2>Relive the day</h2>
+        <p class="section-lead">The highlights, both session recordings and the photo gallery, all here to watch and browse.</p>
+
+        <div class="media-feature"></div>
+
+        <h3 class="media-sub">Session recordings</h3>
+        <div class="video-grid video-grid-2 sessions"></div>
+
+        <h3 class="media-sub">Full recordings</h3>
+        <div class="video-grid recordings"></div>
+
+        <h3 class="media-sub">Photo gallery <span class="media-count"></span></h3>
+        <div class="photo-grid"></div>
+        <div class="photo-more-row">
+          <button class="btn btn-ghost-dark photo-more" type="button">Show more photos</button>
+        </div>
       </div>
     </section>
 
@@ -127,8 +158,18 @@
     <p class="footer-small">Bangkok, Thailand · Swamiye Saranam Ayyappa</p>
   </footer>
 
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img class="lightbox-img" alt="" referrerpolicy="no-referrer" />
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+    <p class="lightbox-count"></p>
+  </dialog>
+
   <script src="content.js"></script>
+  <script src="media.js"></script>
   <script src="common.js"></script>
   <script src="event-page.js"></script>
+  <script src="media-viewer.js"></script>
 </body>
 </html>
