@@ -109,6 +109,23 @@
       stage.appendChild(vid);
       return finish(fig, stage, v, false);
     }
+    if (v.driveId && !v.youtubeId) {
+      // Google's embedded player is unreliable for the public (anonymous viewing limits,
+      // large files), so open these in Drive. Add a `youtubeId` to play them on the page.
+      const link = el("a", "video-cover");
+      link.href = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", `Watch ${v.title} on Google Drive`);
+      const cover = el("img");
+      setCover(cover, v);
+      cover.alt = "";
+      cover.loading = "lazy";
+      cover.referrerPolicy = "no-referrer";
+      link.append(cover, playIcon(), el("span", "video-badge", "Watch on Google Drive"));
+      stage.appendChild(link);
+      return finish(fig, stage, v, false);
+    }
     const btn = el("button", "video-cover");
     btn.type = "button";
     btn.setAttribute("aria-label", `Play ${v.title}`);
