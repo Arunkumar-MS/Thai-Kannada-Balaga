@@ -84,16 +84,14 @@
     span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>';
     return span;
   };
-  function embedUrl(v) {
-    return v.youtubeId
-      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
-      : `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/preview`;
-  }
+  const embedUrl = (v) =>
+    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
   function setCover(img, v) {
     if (v.posterPhoto) return setImage(img, photoAt(v.posterPhoto), 960);
-    if (v.youtubeId) img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`;
-    else img.src = driveThumb(v.driveId, 960);
+    img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`;
   }
+  // Only videos that play right here on the page: a file on the site (src) or YouTube.
+  const playsHere = (v) => !!(v.src || v.youtubeId);
   function videoCard(v, featured) {
     const fig = el("figure", "video" + (featured ? " is-featured" : ""));
     const stage = el("div", "video-stage");
@@ -107,24 +105,7 @@
       vid.src = v.src;
       vid.setAttribute("aria-label", v.title);
       stage.appendChild(vid);
-      return finish(fig, stage, v, false);
-    }
-    if (v.driveId && !v.youtubeId) {
-      // Google's embedded player is unreliable for the public (anonymous viewing limits,
-      // large files), so open these in Drive. Add a `youtubeId` to play them on the page.
-      const link = el("a", "video-cover");
-      link.href = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.setAttribute("aria-label", `Watch ${v.title} on Google Drive`);
-      const cover = el("img");
-      setCover(cover, v);
-      cover.alt = "";
-      cover.loading = "lazy";
-      cover.referrerPolicy = "no-referrer";
-      link.append(cover, playIcon(), el("span", "video-badge", "Watch on Google Drive"));
-      stage.appendChild(link);
-      return finish(fig, stage, v, false);
+      return finish(fig, stage, v);
     }
     const btn = el("button", "video-cover");
     btn.type = "button";
@@ -145,27 +126,22 @@
       stage.replaceChildren(frame);
     });
     stage.appendChild(btn);
-    return finish(fig, stage, v, !!v.driveId);
+    return finish(fig, stage, v);
   }
-  function finish(fig, stage, v, driveFallback) {
+  function finish(fig, stage, v) {
     fig.appendChild(stage);
     const cap = el("figcaption");
     cap.appendChild(el("strong", "", v.title));
     if (v.sub) cap.appendChild(el("span", "", v.sub));
-    if (driveFallback) {
-      // Google's embedded player is unreliable on some phones
-      const a = el("a", "video-fallback", "Not playing? Open in Google Drive");
-      a.href = `https://drive.google.com/file/d/${encodeURIComponent(v.driveId)}/view`;
-      a.target = "_blank";
-      a.rel = "noopener";
-      cap.appendChild(a);
-    }
     fig.appendChild(cap);
     return fig;
   }
   $(".media-feature").appendChild(videoCard(M.highlight, true));
-  M.sessions.forEach((v) => $(".sessions").appendChild(videoCard(v)));
-  M.recordings.forEach((v) => $(".recordings").appendChild(videoCard(v)));
+  M.sessions.filter(playsHere).forEach((v) => $(".sessions").appendChild(videoCard(v)));
+  // Full recordings appear only once they can play on the page (see media.js).
+  const recs = M.recordings.filter(playsHere);
+  recs.forEach((v) => $(".recordings").appendChild(videoCard(v)));
+  $(".recordings-block").hidden = recs.length === 0;
 
   // ----- Photo gallery: first batch now, the rest on request -----
   const all = M.photos.map((id, i) => ({ id, alt: `Photo ${i + 1} from the Durga Deepa Seva, 29 November 2026` }));
