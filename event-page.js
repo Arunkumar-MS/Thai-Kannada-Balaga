@@ -64,4 +64,7 @@
   const film = $(".film-inline");
   film.poster = site.hero.filmPoster;
   film.src = site.hero.film;
+  const thanks = $(".film-thanks");
+  thanks.poster = site.hero.thanksPoster;
+  thanks.src = site.hero.thanks;
 })();

@@ -12,6 +12,8 @@ window.SITE = {
     video: "assets/hero-loop.mp4",
     film: "assets/pooja-highlights.mp4",
     filmPoster: "assets/pooja-highlights-poster.jpg",
+    thanks: "assets/thank-you.mp4",
+    thanksPoster: "assets/thank-you-poster.jpg",
   },
 
   about: {
@@ -37,6 +39,8 @@ window.SITE = {
     eyebrow: "Watch",
     title: "Pooja highlights",
     text: "The Ayyappa Swamy & Bhagavati Seva in under five minutes, with our thanks to every sponsor, devotee and volunteer who made it possible.",
+    thanksTitle: "Thank you",
+    thanksText: "Our heartfelt thanks to every sponsor, devotee and volunteer of the Ayyappa Swamy & Bhagavati Seva, Bangkok.",
   },
 
   past: [
