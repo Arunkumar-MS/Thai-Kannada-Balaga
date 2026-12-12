@@ -39,8 +39,8 @@ window.SITE = {
     eyebrow: "Watch",
     title: "Pooja highlights",
     text: "The Ayyappa Swamy & Bhagavati Seva in under five minutes, with our thanks to every sponsor, devotee and volunteer who made it possible.",
-    thanksTitle: "Thank you",
-    thanksText: "Our heartfelt thanks to every sponsor, devotee and volunteer of the Ayyappa Swamy & Bhagavati Seva, Bangkok.",
+    thanksTitle: "Thank you to our sponsors",
+    thanksText: "Our heartfelt thanks to every sponsor, devotee and volunteer who made the Ayyappa Swamy & Bhagavati Seva in Bangkok possible.",
   },
 
   past: [
