@@ -12,7 +12,7 @@ window.MEDIA = {
     sub: "29 November 2026",
     src: "assets/pooja-highlights.mp4",
     poster: "assets/pooja-highlights-poster.jpg",
-    // Original on Drive, kept as a fallback link.
+    // Original on Drive (for reference only, not linked from the site).
     driveId: "1W5HJDazZHZ7lFmKQdFPgZkmInwZvWg8V",
   },
 
@@ -22,8 +22,10 @@ window.MEDIA = {
     { title: "Evening session", sub: "Bhagawathi Seva", youtubeId: "p9tPwRPRvqA", posterPhoto: 61 },
   ],
 
-  // Full recordings (Drive originals, 1 to 15 GB). These open in Drive. To play one on the
-  // page, upload it to YouTube and add `youtubeId: "..."` to its entry.
+  // Full recordings (Drive originals, 1 to 15 GB, too big to host on the site).
+  // Visitors never leave the site: a recording shows up on the page only once it has a
+  // `youtubeId` (upload it to YouTube as Unlisted and paste the id here). Until then the
+  // "Full recordings" row stays hidden.
   // `posterPhoto` is the number of a gallery photo used as the cover.
   recordings: [
     { title: "Part 01", sub: "Full recording · 14 min", driveId: "15DyjEw3hy3CE90Hu0Iq_wGYaOcBJsyb9", posterPhoto: 1 },
