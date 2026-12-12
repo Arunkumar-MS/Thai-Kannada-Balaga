@@ -45,19 +45,9 @@ window.SITE = {
 
   past: [
     {
-      when: "2023",
-      name: "20 years of Thai Kannada Balaga",
-      text: "Our 20th anniversary, celebrating two decades of Kannada culture in Thailand.",
-    },
-    {
       when: "Annual",
       name: "Ugadi celebrations",
       text: "Ugadi with Bharatanatyam and Kathak performances, attended by the Swami Vivekananda Cultural Centre of the Embassy of India.",
-    },
-    {
-      when: "Bangkok",
-      name: "International Cultural Festival",
-      text: "Started by Thai Kannada Balaga with Telugu Association Thailand and the Thailand Tamil Federation, bringing Indian art forms and Thai dance to one stage.",
     },
     {
       when: "Annual",
