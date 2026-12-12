@@ -22,12 +22,13 @@ window.MEDIA = {
     { title: "Evening session", sub: "Bhagawathi Seva", youtubeId: "p9tPwRPRvqA", posterPhoto: 61 },
   ],
 
-  // Full recordings from Drive. Use `posterPhoto` (a gallery photo number) or
-  // `posterFromVideo: true` to use the video's own frame.
+  // Full recordings (Drive originals, 1 to 15 GB). These open in Drive. To play one on the
+  // page, upload it to YouTube and add `youtubeId: "..."` to its entry.
+  // `posterPhoto` is the number of a gallery photo used as the cover.
   recordings: [
-    { title: "Part 01", sub: "Full recording", driveId: "15DyjEw3hy3CE90Hu0Iq_wGYaOcBJsyb9", posterPhoto: 1 },
-    { title: "Part 02", sub: "Full recording", driveId: "1v1AJ5UtSZ1WJKhKC0xgabQWeHfSQm5Zn", posterPhoto: 289 },
-    { title: "Part 03", sub: "Full recording", driveId: "1Q0Hf79ptlulTa8Lr42KF65U2H3Mi8868", posterFromVideo: true },
+    { title: "Part 01", sub: "Full recording · 14 min", driveId: "15DyjEw3hy3CE90Hu0Iq_wGYaOcBJsyb9", posterPhoto: 1 },
+    { title: "Part 02", sub: "Full recording · 2 h 17 min", driveId: "1v1AJ5UtSZ1WJKhKC0xgabQWeHfSQm5Zn", posterPhoto: 289 },
+    { title: "Part 03", sub: "Full recording", driveId: "1Q0Hf79ptlulTa8Lr42KF65U2H3Mi8868", posterPhoto: 25 },
   ],
 
   // Photo gallery (Drive file ids).
