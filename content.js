@@ -313,13 +313,13 @@ window.SITE = {
       people: ["Shwetha Harika"],
     },
     {
+      title: "Our Younger Volunteers",
+      text: "For their energy, their help, and for carrying our culture forward.",
+    },
+    {
       title: "Food & Arrangements",
       text: "For their hard work towards the food and all the other arrangements.",
       people: ["Sandeep Shanbag", "Shivprasad Poojary", "Michael Vegas", "Dilip Gowda"],
-    },
-    {
-      title: "Our Younger Volunteers",
-      text: "For their energy, their help, and for carrying our culture forward.",
     },
     {
       title: "All Our Volunteers",
