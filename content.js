@@ -10,7 +10,8 @@ window.SITE = {
     title: "Welcome to Thai Kannada Balaga",
     text: "The Kannada community of Bangkok, celebrating our culture, our festivals and our faith together.",
     video: "assets/hero-loop.mp4",
-    film: "assets/pooja-film.mp4",
+    film: "assets/pooja-highlights.mp4",
+    filmPoster: "assets/pooja-highlights-poster.jpg",
   },
 
   about: {
@@ -34,8 +35,8 @@ window.SITE = {
 
   film: {
     eyebrow: "Watch",
-    title: "A thank-you from our community",
-    text: "A film for every sponsor, devotee and volunteer who made the Ayyappa Swamy & Bhagavati Seva possible.",
+    title: "Pooja highlights",
+    text: "The Ayyappa Swamy & Bhagavati Seva in under five minutes, with our thanks to every sponsor, devotee and volunteer who made it possible.",
   },
 
   past: [
