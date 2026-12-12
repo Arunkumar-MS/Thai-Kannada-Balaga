@@ -51,7 +51,7 @@
   site.gratitude.forEach((g) => {
     const card = el("article", "gratitude-card");
     card.appendChild(el("h3", "", g.title));
-    card.appendChild(el("p", "", g.text));
+    if (g.text) card.appendChild(el("p", "", g.text));
     if (g.people) {
       const ul = el("ul", "people");
       g.people.forEach((p) => ul.appendChild(el("li", "", p)));

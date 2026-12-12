@@ -318,7 +318,6 @@ window.SITE = {
     },
     {
       title: "Facilitation Volunteers",
-      text: "For helping organise the tables and serve the food on the day, and making sure things ran smoothly.",
       people: ["Sandeep Shanbag", "Shivprasad Poojary", "Michael Vegas", "Dilip Gowda"],
     },
     {
