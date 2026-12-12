@@ -163,6 +163,7 @@
     fig.appendChild(cap);
     return fig;
   }
+  $(".media-feature").appendChild(videoCard(M.highlight, true));
   M.sessions.forEach((v) => $(".sessions").appendChild(videoCard(v)));
   M.recordings.forEach((v) => $(".recordings").appendChild(videoCard(v)));
 

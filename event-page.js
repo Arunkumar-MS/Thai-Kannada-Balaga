@@ -60,8 +60,6 @@
     $(".gratitude").appendChild(card);
   });
 
-  // Film
-  const film = $(".film-inline");
-  film.poster = site.hero.filmPoster;
-  film.src = site.hero.film;
+  // Film, showing a frame a few seconds in as its poster
+  $(".film-inline").src = site.hero.film + "#t=4";
 })();
