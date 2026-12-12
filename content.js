@@ -317,8 +317,8 @@ window.SITE = {
       text: "For their energy, their help, and for carrying our culture forward.",
     },
     {
-      title: "Food & Arrangements",
-      text: "For their hard work towards the food and all the other arrangements.",
+      title: "Facilitation Volunteers",
+      text: "For giving their time on the day, helping serve everyone and facilitating things smoothly so that every devotee was well looked after.",
       people: ["Sandeep Shanbag", "Shivprasad Poojary", "Michael Vegas", "Dilip Gowda"],
     },
     {
