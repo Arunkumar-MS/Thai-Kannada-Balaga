@@ -535,6 +535,8 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
 .deck-thumb:hover { opacity: 1; }
 .deck-thumb.is-active { border-color: var(--gold); opacity: 1; }
 .deck-hint { margin: 16px 0 0; color: var(--muted); font-size: .9rem; }
+.deck-media { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+.deck-media a { color: var(--maroon, #7a1f1f); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Present mode: the slide fills the window (or the screen, when full screen works) */
 .deck-lock { overflow: hidden; }
