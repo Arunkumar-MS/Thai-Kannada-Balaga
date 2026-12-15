@@ -47,7 +47,7 @@ window.SITE = {
     {
       when: "Annual",
       name: "Ugadi celebrations",
-      text: "Ugadi with Bharatanatyam and Kathak performances, attended by the Swami Vivekananda Cultural Centre of the Embassy of India.",
+      text: "Ugadi with Bharatanatyam and Kathak performances, with guests from the Swami Vivekananda Cultural Centre.",
     },
     {
       when: "Annual",
