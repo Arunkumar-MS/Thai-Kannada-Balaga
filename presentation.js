@@ -23,6 +23,7 @@
   const stage = $("#deck-stage");
   const img = $("#deck-img");
   const play = $("#deck-play");
+  const mediaLink = $("#deck-medialink");
   const count = $("#deck-count");
   const thumbs = $("#deck-thumbs");
   let current = 0;
@@ -61,6 +62,7 @@
     img.alt = slides[current];
     count.textContent = `${current + 1} / ${slides.length}`;
     play.hidden = current !== FILM_SLIDE;
+    mediaLink.hidden = current !== 1;
     $("#deck-prev").disabled = current === 0;
     $("#deck-next").disabled = current === slides.length - 1;
     thumbs.querySelectorAll(".deck-thumb").forEach((b, n) => {
@@ -109,7 +111,7 @@
       if (!audio) {
         audio = new Audio(MUSIC_SRC);
         audio.loop = true;
-        audio.volume = 0.35;
+        audio.volume = 0.5;
       }
       audio.play().catch(() => { musicOn = false; showMusic(); });
     } else if (audio) {

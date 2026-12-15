@@ -521,6 +521,9 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
 }
 .deck-play { padding: 0; background: rgba(42,12,12,.22); cursor: pointer; display: grid; place-items: center; }
 .deck-play[hidden] { display: none; }
+.deck-medialink { position: absolute; z-index: 2; left: 6.667%; top: 70.35%; width: 51.04%; height: 15.92%; border-radius: 6px; }
+.deck-medialink[hidden] { display: none; }
+.deck-medialink:hover, .deck-medialink:focus-visible { outline: 2px solid rgba(155,76,5,.6); outline-offset: 2px; }
 .deck-play span {
   width: clamp(48px, 8%, 84px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
   background: var(--gold); color: var(--maroon-deep); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s;
