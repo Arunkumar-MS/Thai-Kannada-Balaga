@@ -87,11 +87,42 @@
     video.setAttribute("aria-label", "Pooja highlights film");
     stage.appendChild(video);
     play.hidden = true;
+    if (audio) audio.pause();
   });
+
+  // Background music: a soft tanpura-style drone, loops quietly. Starts with Present, can be toggled any time.
+  const MUSIC_SRC = "assets/presentation-music.mp3";
+  const musicBtns = [$("#deck-music"), $("#deck-music-mini")];
+  let audio = null;
+  let musicOn = false;
+  function showMusic() {
+    musicBtns.forEach((b) => {
+      if (!b) return;
+      b.setAttribute("aria-pressed", String(musicOn));
+      const label = b.querySelector("span");
+      if (label) label.textContent = b.id === "deck-music" ? (musicOn ? "Music: on" : "Music: off") : (musicOn ? "Music on" : "Music off");
+    });
+  }
+  function setMusic(on) {
+    musicOn = on;
+    if (on) {
+      if (!audio) {
+        audio = new Audio(MUSIC_SRC);
+        audio.loop = true;
+        audio.volume = 0.35;
+      }
+      audio.play().catch(() => { musicOn = false; showMusic(); });
+    } else if (audio) {
+      audio.pause();
+    }
+    showMusic();
+  }
+  musicBtns.forEach((b) => b && b.addEventListener("click", (e) => { e.stopPropagation(); setMusic(!musicOn); }));
 
   // Present: full screen where the browser allows it, otherwise fill the window
   const presenting = () => viewer.classList.contains("is-presenting");
   function present() {
+    setMusic(true);
     viewer.classList.add("is-presenting");
     document.documentElement.classList.add("deck-lock");
     if (viewer.requestFullscreen) {
@@ -100,6 +131,7 @@
     viewer.focus();
   }
   function exitPresent() {
+    setMusic(false);
     viewer.classList.remove("is-presenting");
     document.documentElement.classList.remove("deck-lock");
     if (document.fullscreenElement && document.exitFullscreen) {

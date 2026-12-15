@@ -51,6 +51,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Present
           </button>
+          <button type="button" class="btn btn-ghost-dark" id="deck-music" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            <span>Music: off</span>
+          </button>
           <a class="btn btn-ghost-dark" href="assets/Thai-Kannada-Balaga-presentation.pptx" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM12 4v9.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4L11 13.2V4h1z"/></svg>
             Download PowerPoint
@@ -75,6 +79,7 @@
             </button>
             <div class="deck-bar">
               <span class="deck-count" id="deck-count" aria-live="polite">1 / 11</span>
+              <button type="button" class="deck-music-mini" id="deck-music-mini" aria-pressed="false" aria-label="Toggle background music">&#9835; <span>Music off</span></button>
               <button type="button" class="deck-exit" id="deck-exit">Exit</button>
             </div>
           </div>

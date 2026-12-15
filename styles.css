@@ -511,6 +511,8 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
 .deck-stage:hover .deck-bar { opacity: 1; }
 .deck-exit { display: none; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #fff; padding: 6px 14px; font: 500 .85rem var(--sans); cursor: pointer; }
 .deck-exit:hover { background: rgba(255,255,255,.15); }
+.deck-music-mini { display: none; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #fff; padding: 6px 14px; font: 500 .85rem var(--sans); cursor: pointer; margin-left: auto; margin-right: 8px; }
+.deck-music-mini:hover { background: rgba(255,255,255,.15); }
 
 /* The film, placed over the picture of the film on its slide */
 .deck-play, .deck-video {
@@ -545,6 +547,7 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
 }
 .deck-viewer.is-presenting .deck-bar { opacity: 1; }
 .deck-viewer.is-presenting .deck-exit { display: inline-block; }
+.deck-viewer.is-presenting .deck-music-mini { display: inline-block; }
 .deck-viewer.is-presenting .deck-nav { opacity: .85; }
 .deck-viewer.is-presenting.is-idle { cursor: none; }
 .deck-viewer.is-presenting.is-idle .deck-bar,
