@@ -3,13 +3,13 @@
   const { $, el } = window.TKB;
 
   const slides = [
-    "Cover: Thai Kannada Balaga, the Kannada community of Bangkok, since 2002",
+    "Cover: Thai Kannada Balaga, the Kannada community of Bangkok, since 2003",
     "About us: a home for Kannadigas in Thailand",
-    "Our journey: Kannada life in Bangkok since 2002",
+    "Our journey: Kannada life in Bangkok since 2003",
     "Ugadi 2025 and 2026",
     "Deepavali and Rajyotsava 2025 and 2026",
     "Time together beyond the stage: Kanchanaburi getaway, School Leader premiere, Ladies' Meetup",
-    "Giving back: THB 47,000 donated, with receipts",
+    "Giving back: donation drives and relief for people in need",
     "Ayyappa Swamy and Bhagavati Seva, 29 November 2026",
     "A day of devotion, in photos",
     "The seva on film: highlights and live streams",
