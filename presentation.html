@@ -51,6 +51,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Present
           </button>
+          <button type="button" class="btn btn-ghost-dark" id="deck-music" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+            <span>Music: off</span>
+          </button>
           <a class="btn btn-ghost-dark" href="assets/Thai-Kannada-Balaga-presentation.pptx" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM12 4v9.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4L11 13.2V4h1z"/></svg>
             Download PowerPoint
@@ -59,11 +63,16 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM12 4v9.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4L11 13.2V4h1z"/></svg>
             Download PDF
           </a>
+          <a class="btn btn-ghost-dark" href="assets/presentation-music.mp3" download="Jayabharatha-Naada-Geethe.mp3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM12 4v9.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4L11 13.2V4h1z"/></svg>
+            Download music (MP3)
+          </a>
         </div>
 
         <div class="deck-viewer" id="deck-viewer" tabindex="-1">
           <div class="deck-stage" id="deck-stage">
             <img id="deck-img" src="assets/presentation/slide-01.jpg" alt="" width="1920" height="1080" />
+            <a class="deck-medialink" id="deck-medialink" href="https://www.daijiworld.com/news/newsDisplay?newsID=1279828" target="_blank" rel="noopener" hidden aria-label="Read the Daijiworld article about Ugadi 2025 (opens in a new tab)"></a>
             <button type="button" class="deck-play" id="deck-play" hidden aria-label="Play the highlights film">
               <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
             </button>
@@ -75,6 +84,7 @@
             </button>
             <div class="deck-bar">
               <span class="deck-count" id="deck-count" aria-live="polite">1 / 11</span>
+              <button type="button" class="deck-music-mini" id="deck-music-mini" aria-pressed="false" aria-label="Toggle background music">&#9835; <span>Music off</span></button>
               <button type="button" class="deck-exit" id="deck-exit">Exit</button>
             </div>
           </div>
@@ -82,6 +92,7 @@
 
         <ol class="deck-thumbs" id="deck-thumbs" aria-label="Slides"></ol>
         <p class="deck-hint">Use the arrow keys or swipe to move between slides. In Present mode press Esc to exit.</p>
+        <p class="deck-media">In the media: <a href="https://www.daijiworld.com/news/newsDisplay?newsID=1279828" target="_blank" rel="noopener">Daijiworld, 7 May 2025: Thai Kannada Balaga marks Ugadi 2025 in Bangkok with culture, camaraderie, festive fervour</a></p>
       </div>
     </section>
   </main>
