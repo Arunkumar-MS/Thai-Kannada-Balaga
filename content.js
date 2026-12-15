@@ -21,11 +21,11 @@ window.SITE = {
     title: "A home away from home for Kannadigas in Thailand",
     text: [
       "Thai Kannada Balaga began in 2003, when a few families invited Kannada speakers in Bangkok to a Deepavali get-together and around eighty people came. The association was formed soon after, with Ravi Mysore Balasubramanyam as its first President.",
-      "Today we are more than 150 members strong. We preserve and share Kannada art, culture and language, pass them on to the next generation, and build a community where every member feels they belong. A new committee is elected every two years.",
+      "Today we are more than 300 members strong. We preserve and share Kannada art, culture and language, pass them on to the next generation, and build a community where every member feels they belong. A new committee is elected every two years.",
     ],
     stats: [
       { value: "2003", label: "Founded" },
-      { value: "150+", label: "Members" },
+      { value: "300+", label: "Members" },
       { value: "20+", label: "Years together" },
     ],
     festivals: [
