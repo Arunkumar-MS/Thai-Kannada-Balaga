@@ -16,6 +16,14 @@ window.SITE = {
     thanksPoster: "assets/thank-you-poster.jpg",
   },
 
+  unity: {
+    eyebrow: "Two homes · One heart",
+    title: "From Karnataka to Thailand",
+    kannada: "ಎರಡು ನೆಲ, ಒಂದೇ ಮನಸ್ಸು · ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ",
+    distance: "About 2,500 km apart ·",
+    family: "one Kannada family since 2003",
+  },
+
   about: {
     eyebrow: "About us",
     title: "A home away from home for Kannadigas in Thailand",
