@@ -56,6 +56,44 @@
       <a class="scroll-cue" href="#about" aria-label="Scroll down"></a>
     </section>
 
+    <section class="unity" id="unity" aria-labelledby="unity-title">
+      <canvas class="motes" aria-hidden="true"></canvas>
+      <p class="eyebrow" data-text="unity.eyebrow"></p>
+      <h2 id="unity-title" data-text="unity.title"></h2>
+      <p class="kn" lang="kn" data-text="unity.kannada"></p>
+
+      <div class="flags" role="img" aria-label="The flags of Karnataka, India and Thailand waving">
+        <div class="flag"><canvas data-flag="karnataka" width="300" height="290"></canvas><span>Karnataka</span></div>
+        <div class="flag"><canvas data-flag="india" width="340" height="320"></canvas><span>India</span></div>
+        <div class="flag"><canvas data-flag="thailand" width="300" height="290"></canvas><span>Thailand</span></div>
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <svg viewBox="0 0 900 190">
+          <defs>
+            <linearGradient id="arcGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#e8c879" stop-opacity="0" />
+              <stop offset=".6" stop-color="#ffe7a8" />
+              <stop offset="1" stop-color="#ffffff" />
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          </defs>
+          <path id="route" class="arc" d="M110 140 C 300 10, 600 10, 790 140" />
+          <path class="arc-glow" d="M110 140 C 300 10, 600 10, 790 140" filter="url(#glow)" />
+          <circle r="6" fill="#fff6d8" filter="url(#glow)">
+            <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#route" /></animateMotion>
+          </circle>
+          <circle class="pulse" cx="110" cy="140" r="6" /><circle class="pin" cx="110" cy="140" r="6" />
+          <circle class="pulse b" cx="790" cy="140" r="6" /><circle class="pin" cx="790" cy="140" r="6" />
+          <text class="city" x="110" y="172" text-anchor="middle">Bengaluru</text>
+          <text class="region" x="110" y="188" text-anchor="middle">Karnataka</text>
+          <text class="city" x="790" y="172" text-anchor="middle">Bangkok</text>
+          <text class="region" x="790" y="188" text-anchor="middle">Thailand</text>
+        </svg>
+      </div>
+      <p class="tag"><span data-text="unity.distance"></span> <b data-text="unity.family"></b></p>
+    </section>
+
     <section class="section about" id="about">
       <div class="wrap about-grid">
         <div class="about-text">
@@ -159,5 +197,6 @@
   <script src="content.js"></script>
   <script src="common.js"></script>
   <script src="home.js"></script>
+  <script src="flags.js"></script>
 </body>
 </html>

@@ -567,3 +567,41 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
   .deck-actions .btn { flex: 1 1 100%; justify-content: center; }
   .deck-thumbs { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
+
+/* Home: animated flags section (Karnataka · India · Thailand) */
+.unity {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 0%, #7a2020 0%, #4a1212 45%, var(--maroon-deep) 100%);
+  color: var(--cream); padding: 72px 20px 64px; text-align: center;
+}
+.unity canvas.motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.unity .eyebrow { margin: 0; letter-spacing: .22em; text-transform: uppercase; font-size: 13px; font-weight: 600; color: var(--gold-soft); }
+.unity h2 { font-family: var(--serif); font-weight: 600; color: var(--cream); font-size: clamp(34px, 5vw, 58px); line-height: 1.05; margin: 10px 0 6px; }
+.unity .kn { font-family: var(--kn); font-weight: 600; color: var(--gold-soft); font-size: clamp(18px, 2.4vw, 26px); margin: 0; }
+
+.unity .flags { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 3vw, 44px); margin: 44px auto 8px; max-width: 1100px; }
+.unity .flag { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.unity .flag canvas { display: block; width: clamp(150px, 26vw, 300px); height: auto; }
+.unity .flag:nth-child(2) canvas { width: clamp(170px, 30vw, 340px); }
+.unity .flag span { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600; }
+@media (max-width: 640px) {
+  .unity .flags { gap: 2vw; padding: 0 12px; }
+  .unity .flag canvas { width: 28vw; }
+  .unity .flag:nth-child(2) canvas { width: 34vw; }
+  .unity .flag span { font-size: 10px; letter-spacing: .1em; }
+}
+
+.unity .bridge { position: relative; max-width: 900px; margin: 26px auto 0; }
+.unity .bridge svg { width: 100%; height: auto; display: block; overflow: visible; }
+.unity .arc { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; opacity: .8; animation: march 1.2s linear infinite; }
+.unity .arc-glow { fill: none; stroke: url(#arcGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 160 1200; animation: sweep 4.5s ease-in-out infinite; }
+@keyframes march { to { stroke-dashoffset: -12; } }
+@keyframes sweep { 0% { stroke-dashoffset: 160; } 100% { stroke-dashoffset: -1050; } }
+.unity .pin { fill: var(--gold-soft); }
+.unity .pulse { fill: none; stroke: var(--gold-soft); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+.unity .pulse.b { animation-delay: 1.2s; }
+@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
+.unity .city { font: 600 15px var(--sans); fill: var(--cream); letter-spacing: .06em; }
+.unity .region { font: 500 12px var(--sans); fill: var(--gold-soft); letter-spacing: .14em; text-transform: uppercase; }
+.unity .tag { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); color: var(--cream); }
+.unity .tag b { color: var(--gold-soft); font-weight: 600; }
