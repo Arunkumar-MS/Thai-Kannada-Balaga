@@ -4,36 +4,68 @@
   // About
   site.about.text.forEach((p) => $(".about-paras").appendChild(el("p", "", p)));
   site.about.stats.forEach((s) => {
-    const card = el("div", "stat");
-    card.appendChild(el("strong", "", s.value));
-    card.appendChild(el("span", "", s.label));
-    $(".stats").appendChild(card);
+    const item = el("div", "stat");
+    item.append(el("dt", "", s.label), el("dd", "", s.value));
+    $(".stats").appendChild(item);
   });
+  const photo = (src, alt) => {
+    const img = el("img");
+    img.loading = "lazy";
+    img.alt = alt;
+    img.src = src;
+    return img;
+  };
   site.about.festivals.forEach((f) => {
-    const card = el("div", "festival");
-    card.appendChild(el("span", "festival-icon", f.icon));
-    card.appendChild(el("h3", "", f.name));
-    card.appendChild(el("p", "", f.text));
+    const card = el("article", "festival");
+    const kannada = el("p", "festival-kn", f.kannada);
+    kannada.lang = "kn";
+    const text = el("div", "festival-text");
+    text.append(kannada, el("h3", "", f.name), el("p", "", f.text));
+    const frame = el("div", "festival-photo");
+    frame.appendChild(photo(f.photo, f.alt));
+    card.append(frame, text);
     $(".festivals").appendChild(card);
   });
 
   // Recent event: a short summary; the full write-up is on its own page
   $(".event-text").appendChild(el("p", "", site.event.text[0]));
 
-  // Committee
-  site.committee.officers.forEach((o) => {
-    const card = el("article", "officer");
-    card.appendChild(el("span", "monogram", initials(o.name)));
-    card.appendChild(el("p", "role", o.role));
-    card.appendChild(el("h3", "", o.name));
-    $(".officers").appendChild(card);
-  });
-  site.committee.culture.members.forEach((m) => {
+  // Photo strip: a native sideways scroller, with buttons for mouse users
+  const strip = $(".moments-strip");
+  site.moments.photos.forEach((m) => {
+    const fig = el("figure");
+    fig.append(photo(m.src, m.caption), el("figcaption", "", m.caption));
     const li = el("li");
-    li.appendChild(el("span", "monogram small", initials(m)));
-    li.appendChild(el("span", "", m));
-    $(".culture-list").appendChild(li);
+    li.appendChild(fig);
+    strip.appendChild(li);
   });
+  const more = el("li", "moments-more");
+  const link = el("a", "", "See all photos and videos");
+  link.href = `${site.event.page}#media`;
+  more.appendChild(link);
+  strip.appendChild(more);
+  const buttons = document.querySelectorAll(".moments-nav button");
+  const updateButtons = () => {
+    buttons[0].disabled = strip.scrollLeft < 8;
+    buttons[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+  };
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => strip.scrollBy({ left: b.dataset.dir * strip.clientWidth * 0.7, behavior: "smooth" }))
+  );
+  strip.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
+
+  // Committee
+  const officer = (role, names) => {
+    const row = el("div", "officer");
+    row.appendChild(el("dt", "", role));
+    names.forEach((n) => row.appendChild(el("dd", "", n)));
+    $(".officers").appendChild(row);
+    return row;
+  };
+  site.committee.officers.forEach((o) => officer(o.role, [o.name]));
+  officer(site.committee.culture.title, site.committee.culture.members).classList.add("is-group");
 
   // Contact
   site.contacts.forEach((c) => {
@@ -59,10 +91,30 @@
   $(".ig-link").href = site.instagram;
   $(".group-link").href = site.googleGroup;
 
-  // Hero background loop (muted). Skipped for reduced motion.
-  const heroVideo = $(".hero-video");
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroVideo.src = site.hero.video;
-    heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
+  // Hero: the lamps light up on load (CSS). With a mouse, the light then follows the pointer.
+  const hero = $(".hero");
+  const lit = $(".hero-lit");
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const rest = { x: 58, y: 66 };
+    const now = { ...rest };
+    let goal = rest;
+    let raf = 0;
+    const step = () => {
+      now.x += (goal.x - now.x) * 0.09;
+      now.y += (goal.y - now.y) * 0.09;
+      lit.style.setProperty("--x", `${now.x}%`);
+      lit.style.setProperty("--y", `${now.y}%`);
+      const moving = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) > 0.1;
+      raf = moving ? requestAnimationFrame(step) : 0;
+    };
+    const moveTo = (point) => {
+      goal = point;
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    hero.addEventListener("pointermove", (e) => {
+      const box = lit.getBoundingClientRect();
+      moveTo({ x: ((e.clientX - box.left) / box.width) * 100, y: ((e.clientY - box.top) / box.height) * 100 });
+    });
+    hero.addEventListener("pointerleave", () => moveTo(rest));
   }
 })();
