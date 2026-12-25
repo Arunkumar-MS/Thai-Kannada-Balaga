@@ -631,42 +631,29 @@ dialog.lightbox.is-single .lightbox-nav { display: none; }
   .deck-thumbs { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 }
 
-/* Home: animated flags section (Karnataka · India · Thailand) */
-.unity {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: linear-gradient(180deg, #0d0304 0%, var(--wine) 38%, #7d0c17 100%);
-  color: #fff; padding: clamp(72px, 9vw, 120px) 20px clamp(64px, 8vw, 104px); text-align: center;
+/* Home: the flags journey. The stage stays put while the page scrolls; flags.js moves along
+   from Karnataka to India to Thailand, then pulls back to show all three. */
+.unity { background: #0d0304; color: #fff; }
+.unity-head { padding-top: clamp(72px, 10vw, 140px); }
+.unity h2 { color: #fff; font-size: clamp(3rem, 10.6vw, 10rem); font-weight: 750; line-height: .9; letter-spacing: -.035em; max-width: 9em; }
+.unity .kn { margin: clamp(18px, 2.4vw, 32px) 0 0; font-weight: 600; color: var(--gold); font-size: clamp(1.25rem, 2.6vw, 2.2rem); line-height: 1.4; }
+.unity-journey { height: 380svh; }
+.unity-stage { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; }
+.unity-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.unity-names span { position: absolute; left: 0; top: 0; font-size: 40px; font-weight: 750; line-height: 1; letter-spacing: -.02em; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
+.unity-tag { position: absolute; z-index: 1; inset: 18% 20px auto; margin: 0; text-align: center; text-wrap: balance; font-size: clamp(1.7rem, 4.2vw, 3.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; opacity: var(--end, 0); }
+.unity-tag b { color: var(--gold); font-weight: inherit; }
+.unity-route { position: absolute; z-index: 2; left: 50%; bottom: 28px; translate: -50% 0; width: min(1240px, 100% - 40px); display: flex; align-items: center; gap: 16px; font-weight: 600; }
+.unity-route i { position: relative; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) calc(var(--p, 0) * 100%), rgba(255,255,255,.25) 0); }
+.unity-route i::after { content: ""; position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255,194,26,.35); }
+@media (max-aspect-ratio: 9 / 10) {
+  .unity-tag { top: 12%; }
+  .unity-journey { margin-top: -16svh; }
+  .unity.is-still .unity-journey { margin-top: 0; }
+  .unity-stage::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, #0d0304 58%); opacity: calc(1 - var(--end, 0)); pointer-events: none; }
 }
-.unity canvas.motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.unity .eyebrow { margin: 0; color: var(--gold); }
-.unity h2 { color: #fff; font-size: clamp(2.6rem, 7.6vw, 6.4rem); font-weight: 750; line-height: .98; margin: 10px 0 14px; }
-.unity .kn { font-weight: 600; color: var(--gold); font-size: clamp(1.25rem, 2.6vw, 2rem); line-height: 1.4; margin: 0; }
-
-.unity .flags { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 3vw, 44px); margin: 44px auto 8px; max-width: 1100px; }
-.unity .flag { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.unity .flag canvas { display: block; width: clamp(150px, 26vw, 300px); height: auto; }
-.unity .flag:nth-child(2) canvas { width: clamp(170px, 30vw, 340px); }
-.unity .flag span { font-size: 1.05rem; font-weight: 600; color: #fff; }
-@media (max-width: 640px) {
-  .unity .flags { gap: 2vw; padding: 0 12px; }
-  .unity .flag canvas { width: 28vw; }
-  .unity .flag:nth-child(2) canvas { width: 34vw; }
-  .unity .flag span { font-size: .95rem; }
-  .unity .bridge .city { font-size: 30px; transform: translateY(10px); }
-  .unity .bridge .region { display: none; }
-}
-
-.unity .bridge { position: relative; max-width: 900px; margin: 26px auto 0; }
-.unity .bridge svg { width: 100%; height: auto; display: block; overflow: visible; }
-.unity .arc { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; opacity: .8; animation: march 1.2s linear infinite; }
-.unity .arc-glow { fill: none; stroke: url(#arcGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 160 1200; animation: sweep 4.5s ease-in-out infinite; }
-@keyframes march { to { stroke-dashoffset: -12; } }
-@keyframes sweep { 0% { stroke-dashoffset: 160; } 100% { stroke-dashoffset: -1050; } }
-.unity .pin { fill: var(--gold-soft); }
-.unity .pulse { fill: none; stroke: var(--gold-soft); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
-.unity .pulse.b { animation-delay: 1.2s; }
-@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
-.unity .city { font: 600 17px var(--sans); fill: #fff; }
-.unity .region { font: 500 14px var(--sans); fill: var(--gold-soft); }
-.unity .tag { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); color: var(--cream); }
-.unity .tag b { color: var(--gold-soft); font-weight: 600; }
+/* No scroll journey: reduced motion, or no WebGL. All three flags at once. */
+.unity.is-still .unity-journey { height: auto; }
+.unity.is-still .unity-stage { position: relative; }
+.unity-flat { position: absolute; inset: 30% 5% 20%; display: flex; gap: 4%; align-items: center; }
+.unity-flat canvas { flex: 1; min-width: 0; }
