@@ -1,7 +1,8 @@
 (function () {
-  const { site, $, el, initials } = window.TKB;
+  const { site, $, el, initials, photoButton } = window.TKB;
 
-  // About
+  // About. Every photo on the page opens in the full-screen viewer (lightbox.js).
+  photoButton($(".about-photo img"));
   site.about.text.forEach((p) => $(".about-paras").appendChild(el("p", "", p)));
   site.about.stats.forEach((s) => {
     const item = el("div", "stat");
@@ -21,9 +22,7 @@
     kannada.lang = "kn";
     const text = el("div", "festival-text");
     text.append(kannada, el("h3", "", f.name), el("p", "", f.text));
-    const frame = el("div", "festival-photo");
-    frame.appendChild(photo(f.photo, f.alt));
-    card.append(frame, text);
+    card.append(photoButton(photo(f.photo, f.alt), {}, "festival-photo"), text);
     $(".festivals").appendChild(card);
   });
 
@@ -32,16 +31,17 @@
 
   // Photo strip: a native sideways scroller, with buttons for mouse users
   const strip = $(".moments-strip");
+  const gallery = { href: `${site.event.page}#media`, text: "See all photos and videos" };
   site.moments.photos.forEach((m) => {
     const fig = el("figure");
-    fig.append(photo(m.src, m.caption), el("figcaption", "", m.caption));
+    fig.append(photoButton(photo(m.src, m.caption), { src: m.full, link: gallery }), el("figcaption", "", m.caption));
     const li = el("li");
     li.appendChild(fig);
     strip.appendChild(li);
   });
   const more = el("li", "moments-more");
-  const link = el("a", "", "See all photos and videos");
-  link.href = `${site.event.page}#media`;
+  const link = el("a", "", gallery.text);
+  link.href = gallery.href;
   more.appendChild(link);
   strip.appendChild(more);
   const buttons = document.querySelectorAll(".moments-nav button");

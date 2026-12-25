@@ -1,81 +1,15 @@
 // Videos and photos of the recent event, played on the page itself.
 (function () {
-  const { $, el } = window.TKB;
+  const { $, el, openViewer, setImage } = window.TKB;
   const M = window.MEDIA;
-  const photoUrl = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
   const driveThumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
   const photoAt = (n) => M.photos[n - 1];
-
-  // Google sometimes refuses an image under load. Try the other address, then once more.
-  function setImage(img, id, w) {
-    const urls = [photoUrl(id, w), driveThumb(id, w), photoUrl(id, w)];
-    let n = 0;
-    const next = () => {
-      if (n >= urls.length) return;
-      const url = urls[n++];
-      img.onerror = () => setTimeout(next, 500 * n);
-      img.src = url;
-    };
-    next();
-  }
-
-  // ----- Photo viewer (lightbox) -----
-  const dlg = $("dialog.lightbox");
-  const big = $(".lightbox-img");
-  const count = $(".lightbox-count");
-  let list = [];
-  let at = 0;
-
-  function show() {
-    const item = list[at];
-    big.classList.add("is-loading");
-    big.onload = () => big.classList.remove("is-loading");
-    big.alt = item.alt;
-    setImage(big, item.id, 1600);
-    count.textContent = list.length > 1 ? `${at + 1} / ${list.length}` : "";
-    dlg.classList.toggle("is-single", list.length < 2);
-    // Warm the next photo so stepping forward feels instant
-    if (list[at + 1]) new Image().src = photoUrl(list[at + 1].id, 1600);
-  }
-  function openViewer(items, i) {
-    list = items;
-    at = i;
-    show();
-    dlg.showModal();
-  }
-  const step = (d) => {
-    if (list.length < 2) return;
-    at = (at + d + list.length) % list.length;
-    show();
-  };
-  $(".lightbox-prev").addEventListener("click", () => step(-1));
-  $(".lightbox-next").addEventListener("click", () => step(1));
-  $(".lightbox-close").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => {
-    if (e.target === dlg) dlg.close();
-  });
-  dlg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
-  });
-  let touchX = null;
-  dlg.addEventListener("touchstart", (e) => (touchX = e.changedTouches[0].clientX), { passive: true });
-  dlg.addEventListener("touchend", (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-    touchX = null;
-  });
-  dlg.addEventListener("close", () => {
-    big.onerror = null;
-    big.removeAttribute("src");
-  });
 
   // ----- Poster -----
   const posterImg = $(".poster-btn img");
   setImage(posterImg, M.poster, 900);
   $(".poster-btn").addEventListener("click", () =>
-    openViewer([{ id: M.poster, alt: posterImg.alt }], 0)
+    openViewer([{ id: M.poster, alt: posterImg.alt, thumb: posterImg }], 0)
   );
 
   // ----- Videos: a cover image, then the player replaces it in place -----
@@ -187,6 +121,7 @@
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
       b.appendChild(img);
+      all[i].thumb = img;
       b.addEventListener("click", () => openViewer(all, i));
       grid.appendChild(b);
     }
