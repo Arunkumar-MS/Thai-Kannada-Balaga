@@ -1,5 +1,5 @@
 (function () {
-  const { site, $, el } = window.TKB;
+  const { site, $, el, photoButton } = window.TKB;
   const e = site.event;
 
   // Recent event, linking to its own page
@@ -18,12 +18,12 @@
     img.src = src;
     return img;
   };
-  feature.append(photo("assets/photos/seva-priests.webp", "Priests offering lamps during the evening seva"), body);
+  feature.append(photoButton(photo("assets/photos/seva-priests.webp", "Priests offering lamps during the evening seva")), body);
 
   // Earlier events
   site.past.forEach((p) => {
     const card = el("article", "past-card");
-    card.appendChild(photo(p.photo, p.alt));
+    card.appendChild(photoButton(photo(p.photo, p.alt)));
     card.appendChild(el("span", "when", p.when));
     card.appendChild(el("h3", "", p.name));
     card.appendChild(el("p", "", p.text));

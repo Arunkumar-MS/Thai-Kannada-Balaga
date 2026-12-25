@@ -44,13 +44,13 @@ window.SITE = {
   moments: {
     title: "Moments from the seva",
     photos: [
-      { src: "assets/photos/seva-rangoli.webp", caption: "The rangoli of the goddess, ringed with lamps" },
-      { src: "assets/photos/seva-flowers.webp", caption: "Flowers and garlands for the deity" },
-      { src: "assets/photos/seva-ganesha.webp", caption: "Ganesha rangoli with oil lamps" },
-      { src: "assets/photos/seva-offering.webp", caption: "Priests offering the homa" },
-      { src: "assets/photos/seva-hall.webp", caption: "The hall, full for the seva" },
-      { src: "assets/photos/seva-rites.webp", caption: "A priest performing the rites" },
-      { src: "assets/photos/seva-together.webp", caption: "Members and guests together after the seva" },
+      { src: "assets/photos/seva-rangoli.webp", full: "assets/photos/full/seva-rangoli.webp", caption: "The rangoli of the goddess, ringed with lamps" },
+      { src: "assets/photos/seva-flowers.webp", full: "assets/photos/full/seva-flowers.webp", caption: "Flowers and garlands for the deity" },
+      { src: "assets/photos/seva-ganesha.webp", full: "assets/photos/full/seva-ganesha.webp", caption: "Ganesha rangoli with oil lamps" },
+      { src: "assets/photos/seva-offering.webp", full: "assets/photos/full/seva-offering.webp", caption: "Priests offering the homa" },
+      { src: "assets/photos/seva-hall.webp", full: "assets/photos/full/seva-hall.webp", caption: "The hall, full for the seva" },
+      { src: "assets/photos/seva-rites.webp", full: "assets/photos/full/seva-rites.webp", caption: "A priest performing the rites" },
+      { src: "assets/photos/seva-together.webp", full: "assets/photos/full/seva-together.webp", caption: "Members and guests together after the seva" },
     ],
   },
 
