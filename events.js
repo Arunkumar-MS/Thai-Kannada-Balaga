@@ -12,11 +12,18 @@
   const link = el("a", "btn btn-gold", "See the full event");
   link.href = e.page;
   body.appendChild(link);
-  feature.appendChild(body);
+  const photo = (src, alt) => {
+    const img = el("img");
+    img.alt = alt;
+    img.src = src;
+    return img;
+  };
+  feature.append(photo("assets/photos/seva-priests.webp", "Priests offering lamps during the evening seva"), body);
 
   // Earlier events
   site.past.forEach((p) => {
     const card = el("article", "past-card");
+    card.appendChild(photo(p.photo, p.alt));
     card.appendChild(el("span", "when", p.when));
     card.appendChild(el("h3", "", p.name));
     card.appendChild(el("p", "", p.text));

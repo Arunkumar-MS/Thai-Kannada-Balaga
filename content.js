@@ -6,10 +6,9 @@ window.SITE = {
   instagram: "https://www.instagram.com/thaikannadabalagaofficial/",
 
   hero: {
-    eyebrow: "Namaskara · ನಮಸ್ಕಾರ",
-    title: "Welcome to Thai Kannada Balaga",
+    welcome: "ನಮಸ್ಕಾರ · Welcome to",
+    title: "Thai Kannada Balaga",
     text: "The Kannada community of Bangkok, celebrating our culture, our festivals and our faith together.",
-    video: "assets/hero-loop.mp4",
     film: "assets/pooja-highlights.mp4",
     filmPoster: "assets/pooja-highlights-poster.jpg",
     thanks: "assets/thank-you.mp4",
@@ -25,7 +24,6 @@ window.SITE = {
   },
 
   about: {
-    eyebrow: "About us",
     title: "A home away from home for Kannadigas in Thailand",
     text: [
       "Thai Kannada Balaga began in 2003, when a few families invited Kannada speakers in Bangkok to a Deepavali get-together and around eighty people came. The association was formed soon after, with Ravi Mysore Balasubramanyam as its first President.",
@@ -37,9 +35,23 @@ window.SITE = {
       { value: "20+", label: "Years together" },
     ],
     festivals: [
-      { icon: "✿", name: "Ugadi", text: "The Kannada new year, with music and dance." },
-      { icon: "✦", name: "Deepavali", text: "The festival of lights, where it all began." },
-      { icon: "❖", name: "Kannada Rajyotsava", text: "Celebrating Karnataka and our language." },
+      { name: "Deepavali", kannada: "ದೀಪಾವಳಿ", text: "The festival of lights, where it all began.", photo: "assets/photos/deepavali.webp", alt: "Two dancers on stage at our Deepavali and Rajyotsava celebration, 2026" },
+      { name: "Ugadi", kannada: "ಯುಗಾದಿ", text: "The Kannada new year, with music and dance.", photo: "assets/photos/ugadi.webp", alt: "Dancers in Thai classical costume performing at Ugadi 2026" },
+      { name: "Kannada Rajyotsava", kannada: "ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ", text: "Celebrating Karnataka and our language.", photo: "assets/photos/rajyotsava.webp", alt: "A band playing on stage at our Deepavali and Rajyotsava celebration, 2026" },
+    ],
+  },
+
+  // The strip of photos on the home page.
+  moments: {
+    title: "Moments from the seva",
+    photos: [
+      { src: "assets/photos/seva-rangoli.webp", caption: "The rangoli of the goddess, ringed with lamps" },
+      { src: "assets/photos/seva-flowers.webp", caption: "Flowers and garlands for the deity" },
+      { src: "assets/photos/seva-ganesha.webp", caption: "Ganesha rangoli with oil lamps" },
+      { src: "assets/photos/seva-offering.webp", caption: "Priests offering the homa" },
+      { src: "assets/photos/seva-hall.webp", caption: "The hall, full for the seva" },
+      { src: "assets/photos/seva-rites.webp", caption: "A priest performing the rites" },
+      { src: "assets/photos/seva-together.webp", caption: "Members and guests together after the seva" },
     ],
   },
 
@@ -55,11 +67,13 @@ window.SITE = {
     {
       when: "Annual",
       name: "Ugadi celebrations",
+      photo: "assets/photos/ugadi.webp", alt: "Dancers in Thai classical costume performing at Ugadi 2026",
       text: "Ugadi with Bharatanatyam and Kathak performances, with guests from the Swami Vivekananda Cultural Centre.",
     },
     {
       when: "Annual",
       name: "Kannada Rajyotsava & Deepavali",
+      photo: "assets/photos/deepavali.webp", alt: "Two dancers on stage at our Deepavali and Rajyotsava celebration, 2026",
       text: "Our yearly celebrations of Karnataka and the festival of lights, often with artists invited from Karnataka.",
     },
   ],
